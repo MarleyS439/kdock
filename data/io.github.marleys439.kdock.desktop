@@ -1,0 +1,16 @@
+[Desktop Entry]
+Name=KDock
+Name[pt_BR]=KDock
+GenericName=Docker Manager
+GenericName[pt_BR]=Gerenciador do Docker
+Comment=Manage Docker containers, images, volumes and networks in KDE Plasma
+Comment[pt_BR]=Gerencie contêineres, imagens, volumes e redes Docker no KDE Plasma
+Exec=kdock
+Icon=io.github.marleys439.kdock
+Terminal=false
+Type=Application
+Categories=Qt;KDE;System;
+Keywords=docker;containers;images;volumes;networks;compose;logs;
+Keywords[pt_BR]=docker;contêineres;imagens;volumes;redes;compose;logs;
+StartupNotify=true
+SingleMainWindow=true

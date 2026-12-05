@@ -1,0 +1,912 @@
+# Translation template for KDock.
+# Copyright (C) 2026 MarleyS439
+# This file is distributed under the same license as the kdock package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: kdock 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/MarleyS439/kdock/issues\n"
+"POT-Creation-Date: 2026-12-05 12:51-0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: src/app/main.cpp:41 src/app/main.cpp:139 src/app/main.cpp:158
+#: src/app/main.cpp:161
+#, kde-format
+msgid "KDock"
+msgstr ""
+
+#: src/app/main.cpp:43
+#, kde-format
+msgid "Manage Docker containers, images, volumes and networks in KDE Plasma"
+msgstr ""
+
+#: src/app/main.cpp:45
+#, kde-format
+msgid "© 2026 MarleyS439"
+msgstr ""
+
+#: src/app/main.cpp:48
+#, kde-format
+msgid ""
+"Proprietary software. You may download and use it for free, but not "
+"redistribute, modify or sell it.\n"
+"\n"
+"Full terms: %1"
+msgstr ""
+
+#: src/app/main.cpp:60
+#, kde-format
+msgid ""
+"Show built-in sample data instead of the real Docker host. Nothing is "
+"changed."
+msgstr ""
+
+#: src/app/main.cpp:143
+#, kde-format
+msgid "Show / Hide KDock"
+msgstr ""
+
+#: src/app/main.cpp:144
+#, kde-format
+msgid "Refresh"
+msgstr ""
+
+#: src/app/main.cpp:146
+#, kde-format
+msgid "Quit"
+msgstr ""
+
+#: src/app/main.cpp:158
+#, kde-format
+msgid "Docker daemon offline"
+msgstr ""
+
+#: src/app/main.cpp:162
+#, kde-format
+msgid "%1 running • %2 total containers"
+msgstr ""
+
+#: src/core/dockerclient.cpp:91 src/core/dockerclient.cpp:460
+#, kde-format
+msgctxt "%1 is a success message"
+msgid "%1 (sample data: nothing was changed)"
+msgstr ""
+
+#: src/core/dockerclient.cpp:233 src/core/dockerclient.cpp:310
+#: src/core/dockerclient.cpp:547
+#, kde-format
+msgid "Not available with sample data"
+msgstr ""
+
+#: src/core/dockerclient.cpp:248
+#, kde-format
+msgid "Docker service started"
+msgstr ""
+
+#: src/core/dockerclient.cpp:251
+#, kde-format
+msgid "Could not start the Docker service: pkexec (polkit) was not found"
+msgstr ""
+
+#: src/core/dockerclient.cpp:254
+#, kde-format
+msgid "authorization was not granted"
+msgstr ""
+
+#: src/core/dockerclient.cpp:255
+#, kde-format
+msgid "Could not start the Docker service"
+msgstr ""
+
+#: src/core/dockerclient.cpp:255
+#, kde-format
+msgctxt "%1 is the reason"
+msgid "Could not start the Docker service: %1"
+msgstr ""
+
+#: src/core/dockerclient.cpp:274
+#, kde-format
+msgid "Could not start %1"
+msgstr ""
+
+#: src/core/dockerclient.cpp:274
+#, kde-format
+msgid "Started %1"
+msgstr ""
+
+#: src/core/dockerclient.cpp:279
+#, kde-format
+msgid "Could not stop %1"
+msgstr ""
+
+#: src/core/dockerclient.cpp:279
+#, kde-format
+msgid "Stopped %1"
+msgstr ""
+
+#: src/core/dockerclient.cpp:284
+#, kde-format
+msgid "Could not restart %1"
+msgstr ""
+
+#: src/core/dockerclient.cpp:284
+#, kde-format
+msgid "Restarted %1"
+msgstr ""
+
+#: src/core/dockerclient.cpp:289
+#, kde-format
+msgid "Could not pause %1"
+msgstr ""
+
+#: src/core/dockerclient.cpp:289
+#, kde-format
+msgid "Paused %1"
+msgstr ""
+
+#: src/core/dockerclient.cpp:294
+#, kde-format
+msgid "Could not resume %1"
+msgstr ""
+
+#: src/core/dockerclient.cpp:294
+#, kde-format
+msgid "Resumed %1"
+msgstr ""
+
+#: src/core/dockerclient.cpp:304
+#, kde-format
+msgid "Could not remove container %1"
+msgstr ""
+
+#: src/core/dockerclient.cpp:304
+#, kde-format
+msgid "Removed container %1"
+msgstr ""
+
+#: src/core/dockerclient.cpp:319
+#, kde-format
+msgid "No terminal found. Install Konsole to open a shell in a container."
+msgstr ""
+
+#: src/core/dockerclient.cpp:335
+#, kde-format
+msgid "Could not open the terminal"
+msgstr ""
+
+#: src/core/dockerclient.cpp:377
+#, kde-format
+msgid "Could not read the logs: the \"docker\" command was not found."
+msgstr ""
+
+#: src/core/dockerclient.cpp:414
+#, kde-format
+msgid "Could not inspect %1"
+msgstr ""
+
+#: src/core/dockerclient.cpp:429
+#, kde-format
+msgid "Image name is required"
+msgstr ""
+
+#: src/core/dockerclient.cpp:441
+#, kde-format
+msgid "Container started from %1"
+msgstr ""
+
+#: src/core/dockerclient.cpp:441
+#, kde-format
+msgid "Could not run a container from %1"
+msgstr ""
+
+#: src/core/dockerclient.cpp:451
+#, kde-format
+msgid "Another pull is already in progress"
+msgstr ""
+
+#: src/core/dockerclient.cpp:455
+#, kde-format
+msgid "Pulling %1…"
+msgstr ""
+
+#: src/core/dockerclient.cpp:460 src/core/dockerclient.cpp:481
+#, kde-format
+msgid "Pulled %1"
+msgstr ""
+
+#: src/core/dockerclient.cpp:485 src/core/dockerclient.cpp:495
+#, kde-format
+msgid "Failed to pull %1"
+msgstr ""
+
+#: src/core/dockerclient.cpp:509
+#, kde-format
+msgid "Could not remove image %1"
+msgstr ""
+
+#: src/core/dockerclient.cpp:509
+#, kde-format
+msgid "Removed image %1"
+msgstr ""
+
+#: src/core/dockerclient.cpp:514
+#, kde-format
+msgid "Could not remove volume %1"
+msgstr ""
+
+#: src/core/dockerclient.cpp:514
+#, kde-format
+msgid "Removed volume %1"
+msgstr ""
+
+#: src/core/dockerclient.cpp:519
+#, kde-format
+msgid "Could not prune volumes"
+msgstr ""
+
+#: src/core/dockerclient.cpp:519
+#, kde-format
+msgid "Pruned unused volumes"
+msgstr ""
+
+#: src/core/dockerclient.cpp:524
+#, kde-format
+msgid "Could not remove network %1"
+msgstr ""
+
+#: src/core/dockerclient.cpp:524
+#, kde-format
+msgid "Removed network %1"
+msgstr ""
+
+#: src/core/dockerclient.cpp:529
+#, kde-format
+msgid "Could not prune networks"
+msgstr ""
+
+#: src/core/dockerclient.cpp:529
+#, kde-format
+msgid "Pruned unused networks"
+msgstr ""
+
+#: src/core/dockerclient.cpp:535
+#, kde-format
+msgid "Pruned unused Docker resources"
+msgstr ""
+
+#: src/core/dockerclient.cpp:536
+#, kde-format
+msgid "Could not prune Docker resources"
+msgstr ""
+
+#: src/core/dockerparser.cpp:246
+#, kde-format
+msgctxt "duration"
+msgid "less than a second"
+msgstr ""
+
+#: src/core/dockerparser.cpp:249
+#, kde-format
+msgctxt "duration"
+msgid "about a minute"
+msgstr ""
+
+#: src/core/dockerparser.cpp:252
+#, kde-format
+msgctxt "duration"
+msgid "about an hour"
+msgstr ""
+
+#: src/core/dockerparser.cpp:262
+#, kde-format
+msgctxt "duration"
+msgid "1 second"
+msgid_plural "%1 seconds"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/core/dockerparser.cpp:265
+#, kde-format
+msgctxt "duration"
+msgid "1 minute"
+msgid_plural "%1 minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/core/dockerparser.cpp:268
+#, kde-format
+msgctxt "duration"
+msgid "1 hour"
+msgid_plural "%1 hours"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/core/dockerparser.cpp:271
+#, kde-format
+msgctxt "duration"
+msgid "1 day"
+msgid_plural "%1 days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/core/dockerparser.cpp:274
+#, kde-format
+msgctxt "duration"
+msgid "1 week"
+msgid_plural "%1 weeks"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/core/dockerparser.cpp:277
+#, kde-format
+msgctxt "duration"
+msgid "1 month"
+msgid_plural "%1 months"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/core/dockerparser.cpp:279
+#, kde-format
+msgctxt "duration"
+msgid "1 year"
+msgid_plural "%1 years"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/core/dockerparser.cpp:290
+#, kde-format
+msgctxt "relative time in the past; %1 is a duration such as '3 days'"
+msgid "%1 ago"
+msgstr ""
+
+#: src/core/dockerparser.cpp:304
+#, kde-format
+msgctxt "container status; %1 is a duration"
+msgid "Up %1 (healthy)"
+msgstr ""
+
+#: src/core/dockerparser.cpp:307
+#, kde-format
+msgctxt "container status; %1 is a duration"
+msgid "Up %1 (unhealthy)"
+msgstr ""
+
+#: src/core/dockerparser.cpp:310
+#, kde-format
+msgctxt "container status; %1 is a duration"
+msgid "Up %1 (health check starting)"
+msgstr ""
+
+#: src/core/dockerparser.cpp:313
+#, kde-format
+msgctxt "container status; %1 is a duration"
+msgid "Paused (up %1)"
+msgstr ""
+
+#: src/core/dockerparser.cpp:315
+#, kde-format
+msgctxt "container status; %1 is a duration"
+msgid "Up %1"
+msgstr ""
+
+#: src/core/dockerparser.cpp:318
+#, kde-format
+msgctxt "container status; %1 is the exit code, %2 a duration"
+msgid "Exited with code %1, %2 ago"
+msgstr ""
+
+#: src/core/dockerparser.cpp:321
+#, kde-format
+msgctxt "container status; %1 is the exit code, %2 a duration"
+msgid "Restarting (exit code %1, %2 ago)"
+msgstr ""
+
+#: src/core/dockerparser.cpp:324
+#, kde-format
+msgctxt "container status"
+msgid "Created, never started"
+msgstr ""
+
+#: src/core/dockerparser.cpp:327
+#, kde-format
+msgctxt "container status"
+msgid "Removal in progress"
+msgstr ""
+
+#: src/core/dockerparser.cpp:330
+#, kde-format
+msgctxt "container status"
+msgid "Dead"
+msgstr ""
+
+#: src/core/dockerparser.cpp:338
+#, kde-format
+msgctxt "docker disk usage type"
+msgid "Images"
+msgstr ""
+
+#: src/core/dockerparser.cpp:341
+#, kde-format
+msgctxt "docker disk usage type"
+msgid "Containers"
+msgstr ""
+
+#: src/core/dockerparser.cpp:344
+#, kde-format
+msgctxt "docker disk usage type"
+msgid "Local volumes"
+msgstr ""
+
+#: src/core/dockerparser.cpp:347
+#, kde-format
+msgctxt "docker disk usage type"
+msgid "Build cache"
+msgstr ""
+
+#: src/core/dockerparser.cpp:355
+#, kde-format
+msgid "The \"docker\" command was not found. Install Docker to use KDock."
+msgstr ""
+
+#: src/core/dockerparser.cpp:359
+#, kde-format
+msgid ""
+"Permission denied while connecting to the Docker socket. Add your user to "
+"the \"docker\" group and log in again, or use rootless Docker."
+msgstr ""
+
+#: src/core/dockerparser.cpp:364
+#, kde-format
+msgid ""
+"Cannot connect to the Docker daemon. Start the Docker service and try again."
+msgstr ""
+
+#: src/core/dockerparser.cpp:368
+#, kde-format
+msgid "Docker daemon is not running."
+msgstr ""
+
+#: src/core/dockerparser.cpp:370
+#, kde-format
+msgctxt "%1 is an untranslated message from Docker"
+msgid "Docker reported: %1"
+msgstr ""
+
+#: src/core/dockerparser.cpp:377
+#, kde-format
+msgid "the \"docker\" command was not found"
+msgstr ""
+
+#: src/core/dockerparser.cpp:379
+#, kde-format
+msgid "permission denied on the Docker socket"
+msgstr ""
+
+#: src/core/dockerparser.cpp:386
+#, kde-format
+msgctxt ""
+"%1 says what failed, %2 is the reason (often an untranslated message from "
+"Docker)"
+msgid "%1: %2"
+msgstr ""
+
+#: src/app/qml/ContainersPage.qml:9 src/app/qml/Main.qml:128
+msgid "Containers"
+msgstr ""
+
+#: src/app/qml/ContainersPage.qml:16 src/app/qml/ContainersPage.qml:82
+msgid "Run Container"
+msgstr ""
+
+#: src/app/qml/ContainersPage.qml:36
+msgid "Filter containers by name, image or Compose project…"
+msgstr ""
+
+#: src/app/qml/ContainersPage.qml:42
+msgid "All (%1)"
+msgstr ""
+
+#: src/app/qml/ContainersPage.qml:43
+msgid "Running (%1)"
+msgstr ""
+
+#: src/app/qml/ContainersPage.qml:44
+msgid "Stopped (%1)"
+msgstr ""
+
+#: src/app/qml/ContainersPage.qml:63 src/app/qml/ImagesPage.qml:70
+#: src/app/qml/NetworksPage.qml:44 src/app/qml/SystemPage.qml:34
+#: src/app/qml/VolumesPage.qml:44
+msgid "Docker daemon is not running"
+msgstr ""
+
+#: src/app/qml/ContainersPage.qml:67 src/app/qml/SystemPage.qml:38
+msgid "Start Docker Service"
+msgstr ""
+
+#: src/app/qml/ContainersPage.qml:78
+msgid "No containers found"
+msgstr ""
+
+#: src/app/qml/ContainersPage.qml:79
+msgid "Run a container from an image or start a Docker Compose stack."
+msgstr ""
+
+#: src/app/qml/ContainersPage.qml:181
+msgid "Start"
+msgstr ""
+
+#: src/app/qml/ContainersPage.qml:188
+msgid "Stop"
+msgstr ""
+
+#: src/app/qml/ContainersPage.qml:195
+msgid "Resume"
+msgstr ""
+
+#: src/app/qml/ContainersPage.qml:202
+msgid "Pause"
+msgstr ""
+
+#: src/app/qml/ContainersPage.qml:208
+msgid "Restart"
+msgstr ""
+
+#: src/app/qml/ContainersPage.qml:215
+msgid "Open Shell in Konsole"
+msgstr ""
+
+#: src/app/qml/ContainersPage.qml:221
+msgid "Live Logs"
+msgstr ""
+
+#: src/app/qml/ContainersPage.qml:228
+msgid "Open http://localhost:%1"
+msgstr ""
+
+#: src/app/qml/ContainersPage.qml:234 src/app/qml/ImagesPage.qml:161
+#: src/app/qml/NetworksPage.qml:119 src/app/qml/VolumesPage.qml:104
+msgid "Inspect"
+msgstr ""
+
+#: src/app/qml/ContainersPage.qml:240 src/app/qml/ContainersPage.qml:286
+msgid "Remove Container"
+msgstr ""
+
+#: src/app/qml/ContainersPage.qml:260
+msgid "Ports: %1"
+msgstr ""
+
+#: src/app/qml/ContainersPage.qml:269
+msgid "CPU: %1  •  RAM: %2 (%3)"
+msgstr ""
+
+#: src/app/qml/ContainersPage.qml:288
+msgid "Container \"%1\" is running. Force stop and remove it?"
+msgstr ""
+
+#: src/app/qml/ContainersPage.qml:289
+msgid "Are you sure you want to remove container \"%1\"?"
+msgstr ""
+
+#: src/app/qml/ImagesPage.qml:9 src/app/qml/Main.qml:129
+msgid "Images"
+msgstr ""
+
+#: src/app/qml/ImagesPage.qml:28
+msgid "Filter images…"
+msgstr ""
+
+#: src/app/qml/ImagesPage.qml:35
+msgid "Pull image (e.g. nginx:alpine)"
+msgstr ""
+
+#: src/app/qml/ImagesPage.qml:42
+msgid "Pull"
+msgstr ""
+
+#: src/app/qml/ImagesPage.qml:78
+msgid "No local images"
+msgstr ""
+
+#: src/app/qml/ImagesPage.qml:79
+msgid ""
+"Use the Pull field above to download an image from Docker Hub or another "
+"registry."
+msgstr ""
+
+#: src/app/qml/ImagesPage.qml:119
+msgctxt "image without a name"
+msgid "Untagged image"
+msgstr ""
+
+#: src/app/qml/ImagesPage.qml:144
+msgid "%1  •  Created %2"
+msgstr ""
+
+#: src/app/qml/ImagesPage.qml:155
+msgid "Run"
+msgstr ""
+
+#: src/app/qml/ImagesPage.qml:167 src/app/qml/ImagesPage.qml:186
+msgid "Remove Image"
+msgstr ""
+
+#: src/app/qml/ImagesPage.qml:187
+msgid "Remove image \"%1\"?"
+msgstr ""
+
+#: src/app/qml/InspectSheet.qml:9
+msgid "Inspect: %1"
+msgstr ""
+
+#: src/app/qml/InspectSheet.qml:17
+msgid "Copy JSON"
+msgstr ""
+
+#: src/app/qml/InspectSheet.qml:23
+msgid "JSON copied to clipboard"
+msgstr ""
+
+#: src/app/qml/LogsSheet.qml:9
+msgid "Logs: %1"
+msgstr ""
+
+#: src/app/qml/LogsSheet.qml:21
+msgid "Follow"
+msgstr ""
+
+#: src/app/qml/LogsSheet.qml:28
+msgid "Copy"
+msgstr ""
+
+#: src/app/qml/LogsSheet.qml:34
+msgid "Logs copied to clipboard"
+msgstr ""
+
+#: src/app/qml/LogsSheet.qml:38
+msgid "Clear"
+msgstr ""
+
+#: src/app/qml/Main.qml:107
+msgid "Docker %1"
+msgstr ""
+
+#: src/app/qml/Main.qml:108
+msgid "Daemon offline"
+msgstr ""
+
+#: src/app/qml/Main.qml:130 src/app/qml/VolumesPage.qml:9
+msgid "Volumes"
+msgstr ""
+
+#: src/app/qml/Main.qml:131 src/app/qml/NetworksPage.qml:9
+msgid "Networks"
+msgstr ""
+
+#: src/app/qml/Main.qml:132
+msgid "System"
+msgstr ""
+
+#: src/app/qml/Main.qml:182
+msgid "Pulling image…"
+msgstr ""
+
+#: src/app/qml/Main.qml:183
+msgid "Running action…"
+msgstr ""
+
+#: src/app/qml/Main.qml:184
+msgid "Auto-refresh: 5s"
+msgstr ""
+
+#: src/app/qml/Main.qml:184
+msgid "Sample data: nothing is changed"
+msgstr ""
+
+#: src/app/qml/Main.qml:192
+msgid "Refresh Now"
+msgstr ""
+
+#: src/app/qml/NetworksPage.qml:15 src/app/qml/VolumesPage.qml:15
+msgid "Prune Unused"
+msgstr ""
+
+#: src/app/qml/NetworksPage.qml:30
+msgid "Filter networks…"
+msgstr ""
+
+#: src/app/qml/NetworksPage.qml:87
+msgid "Built-in"
+msgstr ""
+
+#: src/app/qml/NetworksPage.qml:107
+msgid "Driver: %1  •  Scope: %2"
+msgstr ""
+
+#: src/app/qml/NetworksPage.qml:126 src/app/qml/NetworksPage.qml:144
+msgid "Remove Network"
+msgstr ""
+
+#: src/app/qml/NetworksPage.qml:145
+msgid "Remove network \"%1\"?"
+msgstr ""
+
+#: src/app/qml/NetworksPage.qml:152
+msgid "Prune Unused Networks"
+msgstr ""
+
+#: src/app/qml/NetworksPage.qml:153
+msgid "Remove all custom networks not used by any container?"
+msgstr ""
+
+#: src/app/qml/RunContainerDialog.qml:9
+msgid "Run New Container"
+msgstr ""
+
+#: src/app/qml/RunContainerDialog.qml:41
+msgid "Image:"
+msgstr ""
+
+#: src/app/qml/RunContainerDialog.qml:42
+msgid "e.g. nginx:alpine, postgres:16"
+msgstr ""
+
+#: src/app/qml/RunContainerDialog.qml:48
+msgid "Container Name:"
+msgstr ""
+
+#: src/app/qml/RunContainerDialog.qml:49
+msgid "Optional (auto-generated if empty)"
+msgstr ""
+
+#: src/app/qml/RunContainerDialog.qml:55
+msgid "Ports:"
+msgstr ""
+
+#: src/app/qml/RunContainerDialog.qml:56
+msgid "8080:80, 8443:443"
+msgstr ""
+
+#: src/app/qml/RunContainerDialog.qml:62
+msgid "Environment:"
+msgstr ""
+
+#: src/app/qml/RunContainerDialog.qml:63
+msgid "KEY=value, OTHER=123"
+msgstr ""
+
+#: src/app/qml/RunContainerDialog.qml:69
+msgid "Volumes:"
+msgstr ""
+
+#: src/app/qml/RunContainerDialog.qml:70
+msgid "/host/path:/container/path"
+msgstr ""
+
+#: src/app/qml/RunContainerDialog.qml:76
+msgid "Restart Policy:"
+msgstr ""
+
+#: src/app/qml/RunContainerDialog.qml:81
+msgctxt "@item:inlistbox restart policy"
+msgid "Never (no)"
+msgstr ""
+
+#: src/app/qml/RunContainerDialog.qml:82
+msgctxt "@item:inlistbox restart policy"
+msgid "Unless stopped (unless-stopped)"
+msgstr ""
+
+#: src/app/qml/RunContainerDialog.qml:83
+msgctxt "@item:inlistbox restart policy"
+msgid "Always (always)"
+msgstr ""
+
+#: src/app/qml/RunContainerDialog.qml:84
+msgctxt "@item:inlistbox restart policy"
+msgid "On failure (on-failure)"
+msgstr ""
+
+#: src/app/qml/RunContainerDialog.qml:90
+msgid "Auto-remove:"
+msgstr ""
+
+#: src/app/qml/RunContainerDialog.qml:91
+msgid "Remove container automatically when it stops (--rm)"
+msgstr ""
+
+#: src/app/qml/SystemPage.qml:9
+msgid "System & Storage"
+msgstr ""
+
+#: src/app/qml/SystemPage.qml:13
+msgid "Prune System"
+msgstr ""
+
+#: src/app/qml/SystemPage.qml:47
+msgid "Docker Engine"
+msgstr ""
+
+#: src/app/qml/SystemPage.qml:53
+msgid "Engine Version:"
+msgstr ""
+
+#: src/app/qml/SystemPage.qml:57
+msgid "Operating System:"
+msgstr ""
+
+#: src/app/qml/SystemPage.qml:61
+msgid "Storage Driver:"
+msgstr ""
+
+#: src/app/qml/SystemPage.qml:65
+msgid "Docker Root Dir:"
+msgstr ""
+
+#: src/app/qml/SystemPage.qml:70
+msgid "Containers:"
+msgstr ""
+
+#: src/app/qml/SystemPage.qml:71
+msgid "%1 running, %2 paused, %3 stopped (%4 total)"
+msgstr ""
+
+#: src/app/qml/SystemPage.qml:84
+msgid "Disk Usage"
+msgstr ""
+
+#: src/app/qml/SystemPage.qml:105
+msgid "Total: %1 (Active: %2)"
+msgstr ""
+
+#: src/app/qml/SystemPage.qml:115
+msgid "Reclaimable: %1"
+msgstr ""
+
+#: src/app/qml/SystemPage.qml:129
+msgid "Prune Unused Docker Resources"
+msgstr ""
+
+#: src/app/qml/SystemPage.qml:130
+msgid ""
+"This will remove all stopped containers, unused networks, dangling images, "
+"and unused build cache."
+msgstr ""
+
+#: src/app/qml/VolumesPage.qml:30
+msgid "Filter volumes…"
+msgstr ""
+
+#: src/app/qml/VolumesPage.qml:52
+msgid "No Docker volumes"
+msgstr ""
+
+#: src/app/qml/VolumesPage.qml:92
+msgid "Driver: %1 (%2)  •  %3"
+msgstr ""
+
+#: src/app/qml/VolumesPage.qml:110 src/app/qml/VolumesPage.qml:126
+msgid "Remove Volume"
+msgstr ""
+
+#: src/app/qml/VolumesPage.qml:127
+msgid "Remove volume \"%1\"? All data inside it will be lost."
+msgstr ""
+
+#: src/app/qml/VolumesPage.qml:134
+msgid "Prune Unused Volumes"
+msgstr ""
+
+#: src/app/qml/VolumesPage.qml:135
+msgid "Remove all local volumes not used by at least one container?"
+msgstr ""

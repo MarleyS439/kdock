@@ -1,0 +1,70 @@
+# SPDX-License-Identifier: LicenseRef-KDock-Proprietary
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test:
+    name: Build and test (Arch Linux)
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - name: Install dependencies
+        run: |
+          pacman -Syu --noconfirm --needed \
+            base-devel git cmake extra-cmake-modules ninja gettext appstream desktop-file-utils \
+            qt6-base qt6-declarative kirigami qqc2-desktop-style \
+            kcoreaddons ki18n kdbusaddons kstatusnotifieritem kiconthemes kwindowsystem \
+            breeze-icons
+
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+
+      - name: Build
+        run: cmake --build build
+
+      - name: Test
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Validate metadata and translations
+        run: |
+          appstreamcli validate --no-net data/io.github.marleys439.kdock.metainfo.xml
+          desktop-file-validate data/io.github.marleys439.kdock.desktop
+          for po in po/*/kdock.po; do
+            echo "$po"
+            msgfmt -c --statistics -o /dev/null "$po"
+          done
+
+      - name: Check shell scripts
+        run: |
+          bash -n install.sh
+          bash -n tools/screenshots.sh
+          bash -n tools/update-translations.sh
+
+      - name: Check the license of every file
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          if git grep -n 'SPDX-License-Identifier' | grep -v 'LicenseRef-KDock-Proprietary'; then
+            echo "::error::Some files declare a different license."
+            exit 1
+          fi
+          missing=$(git ls-files 'src/*.cpp' 'src/*.h' 'src/*.qml' 'tests/*.cpp' | xargs grep -L 'SPDX-License-Identifier: LicenseRef-KDock-Proprietary' || true)
+          if [ -n "$missing" ]; then
+            echo "::error::Missing license header: $missing"
+            exit 1
+          fi

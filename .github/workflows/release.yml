@@ -1,0 +1,97 @@
+# SPDX-License-Identifier: LicenseRef-KDock-Proprietary
+name: Release
+
+# Publishes the built package when a vX.Y.Z tag is pushed.
+# To rebuild the files of an existing tag, run it manually
+# (Actions → Release → Run workflow) with the tag.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Version tag (e.g. v1.0.0)'
+        required: true
+
+permissions:
+  contents: write
+
+env:
+  TAG: ${{ github.event.inputs.tag || github.ref_name }}
+
+jobs:
+  package:
+    name: Arch Linux package (x86_64)
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - name: Install dependencies
+        run: |
+          pacman -Syu --noconfirm --needed \
+            base-devel git cmake extra-cmake-modules ninja gettext \
+            qt6-base qt6-declarative kirigami qqc2-desktop-style \
+            kcoreaddons ki18n kdbusaddons kstatusnotifieritem kiconthemes kwindowsystem \
+            breeze-icons docker
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+          fetch-depth: 0
+
+      - name: Check that the version matches the tag
+        run: |
+          ver="${TAG#v}"
+          grep -q "project(kdock VERSION $ver " CMakeLists.txt || { echo "::error::CMakeLists.txt is not at version $ver"; exit 1; }
+          grep -qx "pkgver=$ver" packaging/PKGBUILD || { echo "::error::PKGBUILD is not at version $ver"; exit 1; }
+          grep -q "<release version=\"$ver\"" data/io.github.marleys439.kdock.metainfo.xml || { echo "::error::metainfo has no release $ver"; exit 1; }
+
+      - name: Build the package
+        run: |
+          ver="${TAG#v}"
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          useradd -m builder
+          work=/tmp/pkg
+          mkdir -p "$work"
+          # Builds exactly the content of the tag, with the repository's PKGBUILD.
+          git archive --format=tar.gz --prefix="kdock-$ver/" -o "$work/kdock-$ver.tar.gz" "$TAG"
+          cp packaging/PKGBUILD "$work/"
+          sed -i "s|^source=.*|source=(\"kdock-$ver.tar.gz\")|" "$work/PKGBUILD"
+          chown -R builder "$work"
+          su builder -c "cd $work && makepkg --noconfirm"
+          mkdir -p dist
+          cp "$work"/kdock-*.pkg.tar.zst dist/
+          cd dist && sha256sum -- * > SHA256SUMS && cat SHA256SUMS
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kdock-release
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    name: Publish to the release
+    needs: package
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: kdock-release
+          path: dist
+
+      - name: Create or update the release
+        run: |
+          notes=".github/release-notes/$TAG.md"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/* --clobber
+          elif [ -f "$notes" ]; then
+            gh release create "$TAG" dist/* --verify-tag --title "KDock ${TAG#v}" --notes-file "$notes"
+          else
+            gh release create "$TAG" dist/* --verify-tag --title "KDock ${TAG#v}" --generate-notes
+          fi

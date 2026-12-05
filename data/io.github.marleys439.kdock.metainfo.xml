@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.marleys439.kdock</id>
+  <name>KDock</name>
+  <name xml:lang="pt-BR">KDock</name>
+  <summary>Docker containers, images, volumes and networks in KDE Plasma</summary>
+  <summary xml:lang="pt-BR">Contêineres, imagens, volumes e redes Docker no KDE Plasma</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>LicenseRef-proprietary=https://github.com/MarleyS439/kdock/blob/main/LICENSE</project_license>
+  <description>
+    <p>KDock is a native KDE Plasma 6 app to manage the local Docker engine: start, stop, pause, restart and remove containers, follow their logs, see CPU and memory use, pull and run images, and clean up volumes, networks and unused data.</p>
+    <p xml:lang="pt-BR">O KDock é um app nativo do KDE Plasma 6 para gerenciar o Docker local: iniciar, parar, pausar, reiniciar e remover contêineres, acompanhar os logs, ver o uso de CPU e memória, baixar e executar imagens e limpar volumes, redes e dados não utilizados.</p>
+    <p>It works with the docker command line tool and stays in the system tray, showing how many containers are running.</p>
+    <p xml:lang="pt-BR">Ele usa a ferramenta de linha de comando docker e fica na bandeja do sistema, mostrando quantos contêineres estão em execução.</p>
+  </description>
+  <launchable type="desktop-id">io.github.marleys439.kdock.desktop</launchable>
+  <url type="homepage">https://github.com/MarleyS439/kdock</url>
+  <url type="bugtracker">https://github.com/MarleyS439/kdock/issues</url>
+  <url type="vcs-browser">https://github.com/MarleyS439/kdock</url>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Containers with live CPU and memory use</caption>
+      <caption xml:lang="pt-BR">Contêineres com uso de CPU e memória ao vivo</caption>
+      <image>https://raw.githubusercontent.com/MarleyS439/kdock/main/docs/screenshots/containers.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Local images, ready to pull or run</caption>
+      <caption xml:lang="pt-BR">Imagens locais, prontas para baixar ou executar</caption>
+      <image>https://raw.githubusercontent.com/MarleyS439/kdock/main/docs/screenshots/images.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Live container logs</caption>
+      <caption xml:lang="pt-BR">Logs do contêiner ao vivo</caption>
+      <image>https://raw.githubusercontent.com/MarleyS439/kdock/main/docs/screenshots/logs-dark.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Docker engine details and disk usage</caption>
+      <caption xml:lang="pt-BR">Detalhes do Docker Engine e uso de disco</caption>
+      <image>https://raw.githubusercontent.com/MarleyS439/kdock/main/docs/screenshots/system.png</image>
+    </screenshot>
+  </screenshots>
+  <developer id="io.github.marleys439">
+    <name>MarleyS439</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <provides>
+    <binary>kdock</binary>
+  </provides>
+  <releases>
+    <release version="1.0.0" date="2026-12-05">
+      <description>
+        <p>First public release: containers, images, volumes, networks and engine details in a native Plasma window, with live logs, CPU and memory use, a tray icon, sample data mode and full Brazilian Portuguese translation.</p>
+        <p xml:lang="pt-BR">Primeira versão pública: contêineres, imagens, volumes, redes e detalhes do Engine numa janela nativa do Plasma, com logs ao vivo, uso de CPU e memória, ícone na bandeja, modo de dados de exemplo e tradução completa para português do Brasil.</p>
+      </description>
+    </release>
+  </releases>
+</component>

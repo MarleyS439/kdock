@@ -1,0 +1,30 @@
+# Build outputs
+build/
+build-*/
+_build/
+cmake-build-*/
+CMakeLists.txt.user
+compile_commands.json
+.cache/
+*.mo
+
+# Packaging outputs (makepkg)
+packaging/src/
+packaging/pkg/
+packaging/*.tar.gz
+packaging/*.pkg.tar.*
+*.pkg.tar.zst
+dist/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# Python leftovers
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/

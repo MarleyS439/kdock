@@ -1,0 +1,35 @@
+# Maintainer: MarleyS439 <https://github.com/MarleyS439>
+pkgname=kdock
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Native KDE Plasma app to manage Docker containers, images, volumes and networks"
+arch=('x86_64' 'aarch64')
+url="https://github.com/MarleyS439/kdock"
+license=('LicenseRef-KDock-Proprietary')
+options=('!debug')
+depends=('qt6-base' 'qt6-declarative' 'kirigami' 'qqc2-desktop-style'
+         'kcoreaddons' 'ki18n' 'kdbusaddons' 'kstatusnotifieritem'
+         'kiconthemes' 'kwindowsystem' 'breeze-icons' 'docker')
+makedepends=('cmake' 'extra-cmake-modules' 'ninja')
+optdepends=(
+    'polkit: start the Docker service from the app (pkexec)'
+    'konsole: open a shell inside a running container'
+)
+source=("$pkgname-$pkgver.tar.gz::https://github.com/MarleyS439/kdock/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+    cmake -S "$pkgname-$pkgver" -B build -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr
+    cmake --build build
+}
+
+check() {
+    QT_QPA_PLATFORM=offscreen ctest --test-dir build --output-on-failure
+}
+
+package() {
+    DESTDIR="$pkgdir" cmake --install build
+    install -Dm644 "$pkgname-$pkgver/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
