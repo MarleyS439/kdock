@@ -154,4 +154,4 @@ Copyright © 2026 MarleyS439. All rights reserved.
 
 KDock is **proprietary software**. Anyone, including companies, may download the official releases and install and use them for free, on any number of computers. Redistributing it (including on the AUR, Flathub or app stores), selling it, modifying it, creating derivative versions or reusing the code in other projects is **not** allowed without written permission. The source code is public for reference and security review only. See [LICENSE](LICENSE) for the full terms; to ask for other permissions, open an issue.
 
-Docker is a trademark of Docker, Inc.; KDock is not affiliated with or endorsed by Docker, Inc. Third-party libraries used by KDock (Qt, KDE Frameworks) remain under their own licenses.
+Docker is a trademark of Docker, Inc.; KDock is not affiliated with or endorsed by Docker, Inc. Third-party libraries used by KDock (Qt, KDE Frameworks) remain under their own licenses. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
