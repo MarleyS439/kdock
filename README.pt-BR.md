@@ -10,8 +10,9 @@
     <a href="LICENSE"><img src="https://img.shields.io/badge/Licen%C3%A7a-Propriet%C3%A1ria%2C%20uso%20gratuito-lightgrey.svg" alt="Licença: proprietária, uso gratuito" /></a>
   </p>
   <p>
-    <a href="https://marleys439.github.io/"><strong>Site</strong></a> ·
+    <a href="https://marleys439.github.io/kdock/"><strong>Site</strong></a> ·
     <a href="https://github.com/MarleyS439/kdock/releases/latest"><strong>Baixar</strong></a> ·
+    <a href="https://marleys439.github.io/">Mais apps</a> ·
     <a href="README.md">English</a>
   </p>
 </div>

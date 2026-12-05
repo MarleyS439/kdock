@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto" data-lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KDock — Docker manager for KDE Plasma 6</title>
+  <meta name="description" content="KDock manages Docker containers, images, volumes and networks in a native KDE Plasma 6 app: live logs, CPU and memory use, pull and run images, and clean up unused data. Free to use." />
+  <link rel="canonical" href="https://marleys439.github.io/kdock/" />
+  <meta name="theme-color" content="#1d99f3" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b1e20" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="KDock" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta property="og:url" content="https://marleys439.github.io/kdock/" />
+  <meta property="og:title" content="KDock — Docker manager for KDE Plasma 6" />
+  <meta property="og:description" content="Start, stop and remove containers, follow their logs, watch CPU and memory, pull and run images and clean up volumes and networks, in a native Plasma window." />
+  <meta property="og:image" content="https://marleys439.github.io/kdock/screenshots/containers.png" />
+  <meta property="og:image:width" content="1152" />
+  <meta property="og:image:height" content="720" />
+  <meta property="og:image:alt" content="KDock listing containers with live CPU and memory use" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="KDock — Docker manager for KDE Plasma 6" />
+  <meta name="twitter:description" content="Containers, images, volumes and networks in a native KDE Plasma 6 app, with live logs and CPU and memory use. Free to use." />
+  <meta name="twitter:image" content="https://marleys439.github.io/kdock/screenshots/containers.png" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/kdock.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Plasma Top Panel -->
+  <header class="plasma-panel" role="banner">
+    <div class="container panel-inner">
+      <a href="#top" class="brand" aria-label="KDock home">
+        <img src="assets/kdock.svg" alt="KDock" width="28" height="28" class="brand-icon" />
+        <span class="brand-name">KDock</span>
+        <span class="badge-plasma" data-i18n="panelBadge">KDE Plasma 6</span>
+      </a>
+
+      <nav class="panel-nav" aria-label="Primary navigation">
+        <a href="#features" data-i18n="navFeatures">Features</a>
+        <a href="#safety" data-i18n="navSafety">Safety</a>
+        <a href="#permissions" data-i18n="navPermissions">Permissions</a>
+        <a href="#install" data-i18n="navInstall">Install</a>
+        <a href="https://marleys439.github.io/" data-i18n="navApps">More apps</a>
+      </nav>
+
+      <div class="panel-actions">
+        <button id="langToggle" type="button" class="breeze-toolbtn" title="Switch language / Trocar idioma" aria-label="Switch language">
+          <span class="toolbtn-label" id="langLabel">PT</span>
+        </button>
+        <button id="themeToggle" type="button" class="breeze-toolbtn" title="Toggle Breeze Light/Dark" aria-label="Toggle Breeze Light/Dark">
+          <svg id="themeIconSun" class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <svg id="themeIconMoon" class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+          <span class="toolbtn-label" id="themeLabel">Dark</span>
+        </button>
+        <a href="https://github.com/MarleyS439/kdock" target="_blank" rel="noopener noreferrer" class="breeze-btn breeze-btn-ghost">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker">
+            <img src="assets/kdock-symbolic.svg" alt="" width="16" height="16" class="symbolic-tint" />
+            <span data-i18n="heroKicker">App for KDE Plasma 6 · v1.0.0</span>
+          </div>
+          <h1 data-i18n="heroTitle">Docker containers, images, volumes and networks, right in KDE Plasma</h1>
+          <p class="hero-lead" data-i18n="heroLead">
+            A native Docker manager built with C++20, Qt 6 and Kirigami. Start and stop containers, follow their logs, watch CPU and memory use, pull and run images and clean up what you no longer need. It talks to Docker through the regular docker command, so it uses the same daemon, context and permissions as your terminal.
+          </p>
+
+          <div class="hero-cta">
+            <a href="https://github.com/MarleyS439/kdock/releases/latest" target="_blank" rel="noopener noreferrer" class="breeze-btn breeze-btn-primary">
+              <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span data-i18n="ctaDownload">Download</span>
+            </a>
+            <a href="https://github.com/MarleyS439/kdock" target="_blank" rel="noopener noreferrer" class="breeze-btn breeze-btn-secondary">
+              <span data-i18n="ctaSource">Source code</span>
+            </a>
+          </div>
+
+          <ul class="tech-chips" aria-label="Highlights">
+            <li class="chip"><span class="dot dot-blue"></span> Qt 6 &amp; Kirigami</li>
+            <li class="chip"><span class="dot dot-green"></span> <span data-i18n="chipLive">Live logs, CPU and memory</span></li>
+            <li class="chip"><span class="dot dot-orange"></span> <span data-i18n="chipConfirm">Asks before removing</span></li>
+            <li class="chip"><span class="dot dot-purple"></span> <span data-i18n="chipTray">Tray icon</span></li>
+          </ul>
+        </div>
+
+        <!-- Breeze Window Frame -->
+        <div class="breeze-window" role="region" aria-label="KDock preview">
+          <div class="breeze-titlebar">
+            <div class="titlebar-left">
+              <img src="assets/kdock.svg" alt="" width="18" height="18" />
+              <span class="titlebar-text">KDock</span>
+            </div>
+            <div class="titlebar-tabs" role="tablist" aria-label="App screens">
+              <button type="button" role="tab" aria-selected="true" class="win-tab active" data-screen="containers" data-i18n="tabContainers">Containers</button>
+              <button type="button" role="tab" aria-selected="false" class="win-tab" data-screen="images" data-i18n="tabImages">Images</button>
+              <button type="button" role="tab" aria-selected="false" class="win-tab" data-screen="system" data-i18n="tabSystem">System</button>
+            </div>
+            <div class="titlebar-buttons" aria-hidden="true">
+              <span class="win-ctl win-min"></span>
+              <span class="win-ctl win-max"></span>
+              <span class="win-ctl win-close"></span>
+            </div>
+          </div>
+
+          <div class="breeze-viewport">
+            <button type="button" class="viewport-zoom" title="Enlarge screenshot" aria-label="Enlarge screenshot">
+              <img id="previewImage" data-shot="containers" src="screenshots/containers.png" width="1152" height="720" alt="KDock listing containers with their status, ports and live CPU and memory use" />
+              <span class="zoom-pill" data-i18n="zoomHint">Click to enlarge</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="featEyebrow">Everything in one place</span>
+          <h2 data-i18n="featTitle">Your Docker engine in a clean Kirigami interface</h2>
+          <p data-i18n="featSub">
+            Designed to feel like a native part of Plasma 6, following your theme, Breeze color scheme, fonts and icons.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="breeze-card accent-blue">
+            <div class="card-header">
+              <span class="card-icon icon-blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="14" width="18" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 7h.01M7 17h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+              </span>
+              <h3 data-i18n="f1Title">Every Container at a Glance</h3>
+            </div>
+            <p data-i18n="f1Desc">
+              Running, paused, stopped and created containers with their image, status, published ports and Compose project, plus live CPU and memory use. Search by name, image, project or ID, and filter by state.
+            </p>
+          </article>
+
+          <article class="breeze-card accent-green">
+            <div class="card-header">
+              <span class="card-icon icon-green" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              </span>
+              <h3 data-i18n="f2Title">One-Click Actions</h3>
+            </div>
+            <p data-i18n="f2Desc">
+              Start, stop, pause, resume, restart and remove. Open a shell inside a running container in Konsole, open its published web port in the browser, or read the full docker inspect JSON.
+            </p>
+          </article>
+
+          <article class="breeze-card accent-indigo">
+            <div class="card-header">
+              <span class="card-icon icon-indigo" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 6h16M4 10h12M4 14h16M4 18h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </span>
+              <h3 data-i18n="f3Title">Live Logs</h3>
+            </div>
+            <p data-i18n="f3Desc">
+              The last 300 lines, then new lines as they arrive. Follow keeps the view at the bottom, and Copy and Clear are one click away.
+            </p>
+          </article>
+
+          <article class="breeze-card accent-purple">
+            <div class="card-header">
+              <span class="card-icon icon-purple" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z M12 12l8-4.5M12 12v9M12 12L4 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              </span>
+              <h3 data-i18n="f4Title">Pull &amp; Run Images</h3>
+            </div>
+            <p data-i18n="f4Desc">
+              Local images with tag, size and age. Pull with progress, then run a container with a name, ports, environment variables, volumes, restart policy and auto-remove (--rm).
+            </p>
+          </article>
+
+          <article class="breeze-card accent-orange">
+            <div class="card-header">
+              <span class="card-icon icon-orange" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+              </span>
+              <h3 data-i18n="f5Title">Volumes, Networks &amp; Cleanup</h3>
+            </div>
+            <p data-i18n="f5Desc">
+              Inspect, remove and prune unused volumes and networks. The System page shows the engine details and disk usage (docker system df), and Prune System clears stopped containers, unused networks, dangling images and build cache, keeping volumes.
+            </p>
+          </article>
+
+          <article class="breeze-card accent-teal">
+            <div class="card-header">
+              <span class="card-icon icon-teal" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 21h8M12 17v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </span>
+              <h3 data-i18n="f6Title">At Home in Plasma</h3>
+            </div>
+            <p data-i18n="f6Desc">
+              Breeze look, a tray icon with the number of running containers, a single instance and automatic refresh every 5 seconds. When Docker is missing, stopped or not allowed, KDock says why.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Safety Section -->
+    <section id="safety" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="safeEyebrow">Safety first</span>
+          <h2 data-i18n="safeTitle">Powerful, but careful with your data</h2>
+          <p data-i18n="safeSub">Removing and pruning cannot be undone, so KDock makes sure you mean it.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <h3 data-i18n="p1Title">Asks Before Anything Is Lost</h3>
+            <p data-i18n-html="p1Desc">
+              Every <strong>Remove</strong> and <strong>Prune</strong> asks for confirmation first. A running container is force-removed only after you confirm, removing a volume warns that its data is lost, and the built-in <code>bridge</code>, <code>host</code> and <code>none</code> networks cannot be removed.
+            </p>
+          </div>
+          <div class="pillar-card">
+            <h3 data-i18n="p2Title">Your Permissions, Nothing More</h3>
+            <p data-i18n-html="p2Desc">
+              KDock runs the <code>docker</code> command as your user, so it can do exactly what <code>docker</code> does in your terminal. The only time it asks for a password is <strong>Start Docker Service</strong>, through <strong>polkit</strong>.
+            </p>
+          </div>
+          <div class="pillar-card">
+            <h3 data-i18n="p3Title">Nothing Leaves Your Computer</h3>
+            <p data-i18n-html="p3Desc">
+              KDock keeps no data of its own and does not connect to the internet; only <code>docker pull</code> downloads, from the registries set in Docker. <strong>Open in the browser</strong> only opens <code>http://localhost</code> ports the container publishes.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Docker Permissions Section -->
+    <section id="permissions" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="permEyebrow">Docker permissions</span>
+          <h2 data-i18n="permTitle">Permission denied on the Docker socket?</h2>
+          <p data-i18n="permSub">KDock uses the same access as your terminal. If docker needs sudo there, pick one of these.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <h3 data-i18n="g1Title">docker Group (Simplest)</h3>
+            <p data-i18n-html="g1Desc">
+              Run <code>sudo usermod -aG docker "$USER"</code>, then log out and back in. Members of the <code>docker</code> group control the daemon, which is <strong>equivalent to root access</strong>; only add users you trust.
+            </p>
+          </div>
+          <div class="pillar-card">
+            <h3 data-i18n="g2Title">Rootless Docker (Safer)</h3>
+            <p data-i18n-html="g2Desc">
+              Run the daemon as your own user, following the <a href="https://docs.docker.com/engine/security/rootless/" target="_blank" rel="noopener noreferrer">rootless mode guide</a>, then select it with <code>docker context use rootless</code>. KDock and the terminal will both use it.
+            </p>
+          </div>
+          <div class="pillar-card">
+            <h3 data-i18n="g3Title">Daemon Stopped</h3>
+            <p data-i18n-html="g3Desc">
+              <strong>Start Docker Service</strong> asks for your password through polkit and runs <code>systemctl start docker</code>. To look around without Docker at all, <code>kdock --mock</code> opens a made-up sample host where nothing is run or changed.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- More Screens Section -->
+    <section id="screens" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="scrEyebrow">More screens</span>
+          <h2 data-i18n="scrTitle">A closer look</h2>
+          <p data-i18n="scrSub">Click any screenshot to enlarge it. They follow the light or dark theme you pick at the top, and use the built-in sample data.</p>
+        </div>
+
+        <div class="screens-grid">
+          <figure class="screen-figure">
+            <div class="breeze-window">
+              <div class="breeze-titlebar">
+                <div class="titlebar-left"><img src="assets/kdock.svg" alt="" width="16" height="16" /><span class="titlebar-text" data-i18n="winLogs">KDock — Logs</span></div>
+                <div class="titlebar-buttons" aria-hidden="true"><span class="win-ctl"></span><span class="win-ctl"></span><span class="win-ctl win-close"></span></div>
+              </div>
+              <div class="breeze-viewport">
+                <button type="button" class="viewport-zoom" title="Enlarge screenshot" aria-label="Enlarge screenshot">
+                  <img data-shot="logs" src="screenshots/logs.png" width="1152" height="720" loading="lazy" alt="Live logs of an nginx container with Follow, Copy and Clear" />
+                  <span class="zoom-pill" data-i18n="zoomHint">Click to enlarge</span>
+                </button>
+              </div>
+            </div>
+            <figcaption><strong data-i18n="s1Title">Live logs</strong><span data-i18n="s1Desc">New lines appear as the container writes them.</span></figcaption>
+          </figure>
+
+          <figure class="screen-figure">
+            <div class="breeze-window">
+              <div class="breeze-titlebar">
+                <div class="titlebar-left"><img src="assets/kdock.svg" alt="" width="16" height="16" /><span class="titlebar-text" data-i18n="winVolumes">KDock — Volumes</span></div>
+                <div class="titlebar-buttons" aria-hidden="true"><span class="win-ctl"></span><span class="win-ctl"></span><span class="win-ctl win-close"></span></div>
+              </div>
+              <div class="breeze-viewport">
+                <button type="button" class="viewport-zoom" title="Enlarge screenshot" aria-label="Enlarge screenshot">
+                  <img data-shot="volumes" src="screenshots/volumes.png" width="1152" height="720" loading="lazy" alt="Volumes with their driver and mount point" />
+                  <span class="zoom-pill" data-i18n="zoomHint">Click to enlarge</span>
+                </button>
+              </div>
+            </div>
+            <figcaption><strong data-i18n="s2Title">Volumes</strong><span data-i18n="s2Desc">Driver and mount point, with inspect, remove and prune.</span></figcaption>
+          </figure>
+
+          <figure class="screen-figure">
+            <div class="breeze-window">
+              <div class="breeze-titlebar">
+                <div class="titlebar-left"><img src="assets/kdock.svg" alt="" width="16" height="16" /><span class="titlebar-text" data-i18n="winNetworks">KDock — Networks</span></div>
+                <div class="titlebar-buttons" aria-hidden="true"><span class="win-ctl"></span><span class="win-ctl"></span><span class="win-ctl win-close"></span></div>
+              </div>
+              <div class="breeze-viewport">
+                <button type="button" class="viewport-zoom" title="Enlarge screenshot" aria-label="Enlarge screenshot">
+                  <img data-shot="networks" src="screenshots/networks.png" width="1152" height="720" loading="lazy" alt="Networks with driver and scope, the built-in ones marked" />
+                  <span class="zoom-pill" data-i18n="zoomHint">Click to enlarge</span>
+                </button>
+              </div>
+            </div>
+            <figcaption><strong data-i18n="s3Title">Networks</strong><span data-i18n="s3Desc">Driver and scope; the built-in networks are marked and protected.</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compatibility Section -->
+    <section id="compatibility" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="compatEyebrow">Compatibility</span>
+          <h2 data-i18n="compatTitle">Made for Plasma 6 on Linux</h2>
+        </div>
+
+        <div class="compat-table-wrap">
+          <table class="compat-table">
+            <thead>
+              <tr>
+                <th data-i18n="cColComponent">Layer / Integration</th>
+                <th data-i18n="cColDetails">Support</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong data-i18n="cRowDesktopLabel">Desktop</strong></td>
+                <td data-i18n="cRowDesktop">KDE Plasma 6 with Breeze and your color scheme, or another desktop with the libraries below.</td>
+              </tr>
+              <tr>
+                <td><strong>Qt &amp; KDE Frameworks</strong></td>
+                <td>Qt &ge; 6.6 · KDE Frameworks &ge; 6.8 · C++20.</td>
+              </tr>
+              <tr>
+                <td><strong>Docker</strong></td>
+                <td data-i18n-html="cRowDockerVal">The <code>docker</code> command line tool with Docker Engine, rootless Docker or a remote engine set with <code>docker context</code>.</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="cRowDistroLabel">Distributions</strong></td>
+                <td data-i18n="cRowDistroVal">Ready-made package for Arch Linux and derivatives (CachyOS, EndeavourOS, Manjaro). Other distributions build the official source with the one-line installer; it needs KDE Frameworks 6.8 or newer, such as Debian 13, Ubuntu 25.04 or newer and KDE neon. Ubuntu 24.04 is too old.</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="cRowOptLabel">Optional tools</strong></td>
+                <td data-i18n-html="cRowOptVal"><code>polkit</code> to start the Docker service from the app, and <code>konsole</code> to open a shell in a container.</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="cRowLangLabel">Languages</strong></td>
+                <td data-i18n-html="cRowLangVal">Follows the system language: English and Brazilian Portuguese (<code>pt_BR</code>), fully translated with KDE <code>ki18n</code>.</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="cRowLicLabel">License</strong></td>
+                <td data-i18n="cRowLicVal">Proprietary, free to download and use at home and at work, on any number of computers. Redistribution, modification and resale are not allowed.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install Section -->
+    <section id="install" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="instEyebrow">Install</span>
+          <h2 data-i18n="instTitle">Get KDock for your system</h2>
+          <p data-i18n="instSub">
+            The Arch package is built by GitHub Actions on every release, with SHA-256 checksums.
+          </p>
+        </div>
+
+        <div class="install-box">
+          <div class="install-tabs" role="tablist" aria-label="Install methods">
+            <button type="button" role="tab" aria-selected="true" class="inst-tab active" data-install="arch">Arch Linux / CachyOS</button>
+            <button type="button" role="tab" aria-selected="false" class="inst-tab" data-install="script" data-i18n="tabScript">One-line installer</button>
+            <button type="button" role="tab" aria-selected="false" class="inst-tab" data-install="source" data-i18n="tabSource">Source code (CMake)</button>
+          </div>
+
+          <div class="install-pane active" id="pane-arch">
+            <div class="pane-head">
+              <div>
+                <h3>Arch Linux / CachyOS / EndeavourOS / Manjaro (<code>.pkg.tar.zst</code>)</h3>
+                <p data-i18n="archNote">The package is not signed, so pacman cannot install it straight from the URL. Download it and SHA256SUMS to the same folder, check them, then install the local file. Docker comes along as a dependency.</p>
+              </div>
+              <a href="https://github.com/MarleyS439/kdock/releases/download/v1.0.0/kdock-1.0.0-1-x86_64.pkg.tar.zst" class="breeze-btn breeze-btn-primary" data-i18n="btnDownloadArch">Download .pkg.tar.zst (v1.0.0)</a>
+            </div>
+            <div class="code-wrap">
+              <pre><code id="cmd-arch">curl -LO https://github.com/MarleyS439/kdock/releases/download/v1.0.0/kdock-1.0.0-1-x86_64.pkg.tar.zst
+curl -LO https://github.com/MarleyS439/kdock/releases/download/v1.0.0/SHA256SUMS
+sha256sum -c SHA256SUMS --ignore-missing
+sudo pacman -U kdock-1.0.0-1-x86_64.pkg.tar.zst</code></pre>
+              <button type="button" class="copy-btn" data-copy="cmd-arch" data-i18n="btnCopy">Copy</button>
+            </div>
+          </div>
+
+          <div class="install-pane" id="pane-script">
+            <div class="pane-head">
+              <div>
+                <h3 data-i18n="scriptTitle">Other distributions</h3>
+                <p data-i18n-html="scriptNote">Downloads the source, builds KDock and installs it for your user in <code>~/.local</code>. It <strong>never runs sudo</strong>: if a build tool is missing, it prints the exact install command for Arch, Debian/Ubuntu, Fedora or openSUSE and stops. Needs KDE Frameworks 6.8 or newer (Debian 13, Ubuntu 25.04 or newer, KDE neon); Ubuntu 24.04 is too old. Running it again updates KDock.</p>
+              </div>
+            </div>
+            <div class="code-wrap">
+              <pre><code id="cmd-script">curl -fsSL https://raw.githubusercontent.com/MarleyS439/kdock/main/install.sh | bash</code></pre>
+              <button type="button" class="copy-btn" data-copy="cmd-script" data-i18n="btnCopy">Copy</button>
+            </div>
+            <p class="pane-foot" data-i18n-html="scriptOptions">Add <code>-s -- --dry-run</code> after <code>bash</code> to see every step without changing anything, or <code>-s -- --uninstall</code> to remove it.</p>
+          </div>
+
+          <div class="install-pane" id="pane-source">
+            <div class="pane-head">
+              <div>
+                <h3>CMake + KDE Frameworks 6</h3>
+                <p data-i18n="srcNote">Needs CMake 3.22+, Extra CMake Modules 6.8+, a C++20 compiler, gettext, Qt 6.6+ and KDE Frameworks 6.8+. The license allows building the official, unmodified source code for your own use.</p>
+              </div>
+              <a href="https://github.com/MarleyS439/kdock#build-from-source" target="_blank" rel="noopener noreferrer" class="breeze-btn breeze-btn-secondary" data-i18n="btnBuildGuide">Build guide</a>
+            </div>
+            <div class="code-wrap">
+              <pre><code id="cmd-source">git clone https://github.com/MarleyS439/kdock.git
+cd kdock
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$HOME/.local"
+cmake --build build -j
+QT_QPA_PLATFORM=offscreen ctest --test-dir build --output-on-failure
+cmake --install build</code></pre>
+              <button type="button" class="copy-btn" data-copy="cmd-source" data-i18n="btnCopy">Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="plasma-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/kdock.svg" alt="KDock" width="24" height="24" />
+        <span><strong>KDock</strong> · &copy; 2026 MarleyS439 · <span data-i18n="footLicense">Proprietary, free to use</span></span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/MarleyS439/kdock" target="_blank" rel="noopener noreferrer" data-i18n="footRepo">Repository</a>
+        <a href="https://github.com/MarleyS439/kdock/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://github.com/MarleyS439/kdock/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        <a href="https://github.com/MarleyS439/kdock/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" data-i18n="footLicenseLink">License</a>
+        <a href="https://marleys439.github.io/" data-i18n="footApps">All apps</a>
+      </div>
+      <p class="footer-note" data-i18n="footNote">KDock is an independent project, not made by KDE or Docker, Inc. KDE® and Plasma® are trademarks of KDE e.V. Docker® is a trademark of Docker, Inc.</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged screenshot">
+    <button type="button" id="lightboxClose" class="lightbox-close" aria-label="Close">&times;</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

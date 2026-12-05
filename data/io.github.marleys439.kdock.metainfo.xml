@@ -14,7 +14,7 @@
     <p xml:lang="pt-BR">Ele usa a ferramenta de linha de comando docker e fica na bandeja do sistema, mostrando quantos contêineres estão em execução.</p>
   </description>
   <launchable type="desktop-id">io.github.marleys439.kdock.desktop</launchable>
-  <url type="homepage">https://github.com/MarleyS439/kdock</url>
+  <url type="homepage">https://marleys439.github.io/kdock/</url>
   <url type="bugtracker">https://github.com/MarleyS439/kdock/issues</url>
   <url type="vcs-browser">https://github.com/MarleyS439/kdock</url>
   <screenshots>
