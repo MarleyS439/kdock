@@ -47,6 +47,11 @@
     <binary>kdock</binary>
   </provides>
   <releases>
+    <release version="1.0.1" date="2026-12-05">
+      <description>
+        <p>The package now includes THIRD-PARTY-NOTICES.md, and the license states the rights the LGPL gives for Qt and KDE Frameworks. The app itself is unchanged.</p>
+      </description>
+    </release>
     <release version="1.0.0" date="2026-12-05">
       <description>
         <p>First public release: containers, images, volumes, networks and engine details in a native Plasma window, with live logs, CPU and memory use, a tray icon, sample data mode and full Brazilian Portuguese translation.</p>

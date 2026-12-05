@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: kdock 1.0.0\n"
+"Project-Id-Version: kdock 1.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/MarleyS439/kdock/issues\n"
 "POT-Creation-Date: 2026-12-05 12:41-0300\n"
 "PO-Revision-Date: 2026-12-05 12:42-0300\n"

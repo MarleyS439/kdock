@@ -21,7 +21,7 @@
 #include "sampledata.h"
 
 #ifndef KDOCK_VERSION
-#define KDOCK_VERSION "1.0.0"
+#define KDOCK_VERSION "1.0.1"
 #endif
 
 static const auto kAppId = QStringLiteral("io.github.marleys439.kdock");
