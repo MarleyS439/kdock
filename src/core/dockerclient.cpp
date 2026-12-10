@@ -33,7 +33,11 @@ DockerClient::DockerClient(bool sampleData, QObject *parent)
     , m_refreshTimer(new QTimer(this))
     , m_sampleData(sampleData)
 {
-    loadSavedComposeFiles();
+    // Sample/mock mode is self-contained: never read the user's real saved
+    // Compose projects, so `--mock` and the tests are deterministic.
+    if (!m_sampleData) {
+        loadSavedComposeFiles();
+    }
 
     m_refreshTimer->setInterval(5000);
     connect(m_refreshTimer, &QTimer::timeout, this, &DockerClient::refreshAll);
@@ -614,6 +618,9 @@ void DockerClient::loadSavedComposeFiles()
 
 void DockerClient::saveSavedComposeFiles()
 {
+    if (m_sampleData) {
+        return; // never persist anything in sample/mock mode
+    }
     QSettings settings(QStringLiteral("kdock"), QStringLiteral("kdock"));
     settings.beginWriteArray(QStringLiteral("composeProjects"));
     for (int i = 0; i < m_savedCompose.size(); ++i) {
