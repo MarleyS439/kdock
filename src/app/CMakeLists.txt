@@ -12,11 +12,13 @@ qt_add_qml_module(kdock
     QML_FILES
         qml/Main.qml
         qml/ContainersPage.qml
+        qml/ComposePage.qml
         qml/ImagesPage.qml
         qml/VolumesPage.qml
         qml/NetworksPage.qml
         qml/SystemPage.qml
         qml/LogsSheet.qml
+        qml/ComposeOutputSheet.qml
         qml/InspectSheet.qml
         qml/RunContainerDialog.qml
 )

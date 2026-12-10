@@ -3,6 +3,7 @@ add_library(kdockcore STATIC
     containermodel.h containermodel.cpp
     imagemodel.h imagemodel.cpp
     resourcemodel.h resourcemodel.cpp
+    composemodel.h composemodel.cpp
     dockerparser.h dockerparser.cpp
     sampledata.h sampledata.cpp
     dockerclient.h dockerclient.cpp

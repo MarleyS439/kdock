@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdock 1.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/MarleyS439/kdock/issues\n"
-"POT-Creation-Date: 2026-12-05 12:51-0300\n"
+"POT-Creation-Date: 2026-12-09 23:14-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -75,238 +75,364 @@ msgstr ""
 msgid "%1 running • %2 total containers"
 msgstr ""
 
-#: src/core/dockerclient.cpp:91 src/core/dockerclient.cpp:460
+#: src/core/dockerclient.cpp:107 src/core/dockerclient.cpp:485
+#: src/core/dockerclient.cpp:766
 #, kde-format
 msgctxt "%1 is a success message"
 msgid "%1 (sample data: nothing was changed)"
 msgstr ""
 
-#: src/core/dockerclient.cpp:233 src/core/dockerclient.cpp:310
-#: src/core/dockerclient.cpp:547
+#: src/core/dockerclient.cpp:251 src/core/dockerclient.cpp:328
+#: src/core/dockerclient.cpp:572
 #, kde-format
 msgid "Not available with sample data"
 msgstr ""
 
-#: src/core/dockerclient.cpp:248
+#: src/core/dockerclient.cpp:266
 #, kde-format
 msgid "Docker service started"
 msgstr ""
 
-#: src/core/dockerclient.cpp:251
+#: src/core/dockerclient.cpp:269
 #, kde-format
 msgid "Could not start the Docker service: pkexec (polkit) was not found"
 msgstr ""
 
-#: src/core/dockerclient.cpp:254
+#: src/core/dockerclient.cpp:272
 #, kde-format
 msgid "authorization was not granted"
 msgstr ""
 
-#: src/core/dockerclient.cpp:255
+#: src/core/dockerclient.cpp:273
 #, kde-format
 msgid "Could not start the Docker service"
 msgstr ""
 
-#: src/core/dockerclient.cpp:255
+#: src/core/dockerclient.cpp:273
 #, kde-format
 msgctxt "%1 is the reason"
 msgid "Could not start the Docker service: %1"
 msgstr ""
 
-#: src/core/dockerclient.cpp:274
+#: src/core/dockerclient.cpp:292
 #, kde-format
 msgid "Could not start %1"
 msgstr ""
 
-#: src/core/dockerclient.cpp:274
+#: src/core/dockerclient.cpp:292
 #, kde-format
 msgid "Started %1"
 msgstr ""
 
-#: src/core/dockerclient.cpp:279
+#: src/core/dockerclient.cpp:297
 #, kde-format
 msgid "Could not stop %1"
 msgstr ""
 
-#: src/core/dockerclient.cpp:279
+#: src/core/dockerclient.cpp:297
 #, kde-format
 msgid "Stopped %1"
 msgstr ""
 
-#: src/core/dockerclient.cpp:284
+#: src/core/dockerclient.cpp:302
 #, kde-format
 msgid "Could not restart %1"
 msgstr ""
 
-#: src/core/dockerclient.cpp:284
+#: src/core/dockerclient.cpp:302
 #, kde-format
 msgid "Restarted %1"
 msgstr ""
 
-#: src/core/dockerclient.cpp:289
+#: src/core/dockerclient.cpp:307
 #, kde-format
 msgid "Could not pause %1"
 msgstr ""
 
-#: src/core/dockerclient.cpp:289
+#: src/core/dockerclient.cpp:307
 #, kde-format
 msgid "Paused %1"
 msgstr ""
 
-#: src/core/dockerclient.cpp:294
+#: src/core/dockerclient.cpp:312
 #, kde-format
 msgid "Could not resume %1"
 msgstr ""
 
-#: src/core/dockerclient.cpp:294
+#: src/core/dockerclient.cpp:312
 #, kde-format
 msgid "Resumed %1"
 msgstr ""
 
-#: src/core/dockerclient.cpp:304
+#: src/core/dockerclient.cpp:322
 #, kde-format
 msgid "Could not remove container %1"
 msgstr ""
 
-#: src/core/dockerclient.cpp:304
+#: src/core/dockerclient.cpp:322
 #, kde-format
 msgid "Removed container %1"
 msgstr ""
 
-#: src/core/dockerclient.cpp:319
+#: src/core/dockerclient.cpp:337
 #, kde-format
 msgid "No terminal found. Install Konsole to open a shell in a container."
 msgstr ""
 
-#: src/core/dockerclient.cpp:335
+#: src/core/dockerclient.cpp:353
 #, kde-format
 msgid "Could not open the terminal"
 msgstr ""
 
-#: src/core/dockerclient.cpp:377
+#: src/core/dockerclient.cpp:402
 #, kde-format
 msgid "Could not read the logs: the \"docker\" command was not found."
 msgstr ""
 
-#: src/core/dockerclient.cpp:414
+#: src/core/dockerclient.cpp:439
 #, kde-format
 msgid "Could not inspect %1"
 msgstr ""
 
-#: src/core/dockerclient.cpp:429
+#: src/core/dockerclient.cpp:454
 #, kde-format
 msgid "Image name is required"
 msgstr ""
 
-#: src/core/dockerclient.cpp:441
+#: src/core/dockerclient.cpp:466
 #, kde-format
 msgid "Container started from %1"
 msgstr ""
 
-#: src/core/dockerclient.cpp:441
+#: src/core/dockerclient.cpp:466
 #, kde-format
 msgid "Could not run a container from %1"
 msgstr ""
 
-#: src/core/dockerclient.cpp:451
+#: src/core/dockerclient.cpp:476
 #, kde-format
 msgid "Another pull is already in progress"
 msgstr ""
 
-#: src/core/dockerclient.cpp:455
+#: src/core/dockerclient.cpp:480
 #, kde-format
 msgid "Pulling %1…"
 msgstr ""
 
-#: src/core/dockerclient.cpp:460 src/core/dockerclient.cpp:481
+#: src/core/dockerclient.cpp:485 src/core/dockerclient.cpp:506
 #, kde-format
 msgid "Pulled %1"
 msgstr ""
 
-#: src/core/dockerclient.cpp:485 src/core/dockerclient.cpp:495
+#: src/core/dockerclient.cpp:510 src/core/dockerclient.cpp:520
 #, kde-format
 msgid "Failed to pull %1"
 msgstr ""
 
-#: src/core/dockerclient.cpp:509
+#: src/core/dockerclient.cpp:534
 #, kde-format
 msgid "Could not remove image %1"
 msgstr ""
 
-#: src/core/dockerclient.cpp:509
+#: src/core/dockerclient.cpp:534
 #, kde-format
 msgid "Removed image %1"
 msgstr ""
 
-#: src/core/dockerclient.cpp:514
+#: src/core/dockerclient.cpp:539
 #, kde-format
 msgid "Could not remove volume %1"
 msgstr ""
 
-#: src/core/dockerclient.cpp:514
+#: src/core/dockerclient.cpp:539
 #, kde-format
 msgid "Removed volume %1"
 msgstr ""
 
-#: src/core/dockerclient.cpp:519
+#: src/core/dockerclient.cpp:544
 #, kde-format
 msgid "Could not prune volumes"
 msgstr ""
 
-#: src/core/dockerclient.cpp:519
+#: src/core/dockerclient.cpp:544
 #, kde-format
 msgid "Pruned unused volumes"
 msgstr ""
 
-#: src/core/dockerclient.cpp:524
+#: src/core/dockerclient.cpp:549
 #, kde-format
 msgid "Could not remove network %1"
 msgstr ""
 
-#: src/core/dockerclient.cpp:524
+#: src/core/dockerclient.cpp:549
 #, kde-format
 msgid "Removed network %1"
 msgstr ""
 
-#: src/core/dockerclient.cpp:529
+#: src/core/dockerclient.cpp:554
 #, kde-format
 msgid "Could not prune networks"
 msgstr ""
 
-#: src/core/dockerclient.cpp:529
+#: src/core/dockerclient.cpp:554
 #, kde-format
 msgid "Pruned unused networks"
 msgstr ""
 
-#: src/core/dockerclient.cpp:535
+#: src/core/dockerclient.cpp:560
 #, kde-format
 msgid "Pruned unused Docker resources"
 msgstr ""
 
-#: src/core/dockerclient.cpp:536
+#: src/core/dockerclient.cpp:561
 #, kde-format
 msgid "Could not prune Docker resources"
 msgstr ""
 
-#: src/core/dockerparser.cpp:246
+#: src/core/dockerclient.cpp:698
+#, kde-format
+msgid "Compose file not found"
+msgstr ""
+
+#: src/core/dockerclient.cpp:703
+#, kde-format
+msgid "This Compose file is already in the list"
+msgstr ""
+
+#: src/core/dockerclient.cpp:713
+#, kde-format
+msgid "Not a valid Compose file"
+msgstr ""
+
+#: src/core/dockerclient.cpp:725
+#, kde-format
+msgid "Added Compose project %1"
+msgstr ""
+
+#: src/core/dockerclient.cpp:741
+#, kde-format
+msgid "Removed %1 from the list (containers were not touched)"
+msgstr ""
+
+#: src/core/dockerclient.cpp:754
+#, kde-format
+msgid "Another Compose operation is already running"
+msgstr ""
+
+#: src/core/dockerclient.cpp:764
+#, kde-format
+msgid "(sample data: nothing was changed)"
+msgstr ""
+
+#: src/core/dockerclient.cpp:817 src/core/dockerclient.cpp:848
+#, kde-format
+msgid "Could not start stack %1"
+msgstr ""
+
+#: src/core/dockerclient.cpp:817
+#, kde-format
+msgid "Stack %1 is up"
+msgstr ""
+
+#: src/core/dockerclient.cpp:817
+#, kde-format
+msgid "Starting stack %1…"
+msgstr ""
+
+#: src/core/dockerclient.cpp:823
+#, kde-format
+msgid "Could not pull images for %1"
+msgstr ""
+
+#: src/core/dockerclient.cpp:823
+#, kde-format
+msgid "Pulled images for %1"
+msgstr ""
+
+#: src/core/dockerclient.cpp:823
+#, kde-format
+msgid "Pulling images for %1…"
+msgstr ""
+
+#: src/core/dockerclient.cpp:833
+#, kde-format
+msgid "Removing stack %1 and its volumes…"
+msgstr ""
+
+#: src/core/dockerclient.cpp:833
+#, kde-format
+msgid "Removing stack %1…"
+msgstr ""
+
+#: src/core/dockerclient.cpp:834
+#, kde-format
+msgid "Could not remove stack %1"
+msgstr ""
+
+#: src/core/dockerclient.cpp:834
+#, kde-format
+msgid "Removed stack %1"
+msgstr ""
+
+#: src/core/dockerclient.cpp:841
+#, kde-format
+msgid "Could not stop stack %1"
+msgstr ""
+
+#: src/core/dockerclient.cpp:841
+#, kde-format
+msgid "Stopped stack %1"
+msgstr ""
+
+#: src/core/dockerclient.cpp:848
+#, kde-format
+msgid "Started stack %1"
+msgstr ""
+
+#: src/core/dockerclient.cpp:855
+#, kde-format
+msgid "Could not restart stack %1"
+msgstr ""
+
+#: src/core/dockerclient.cpp:855
+#, kde-format
+msgid "Restarted stack %1"
+msgstr ""
+
+#: src/core/dockerclient.cpp:862
+#, kde-format
+msgid "Compose: %1"
+msgstr ""
+
+#: src/core/dockerclient.cpp:871
+#, kde-format
+msgid "Compose config: %1"
+msgstr ""
+
+#: src/core/dockerclient.cpp:876
+#, kde-format
+msgid "Could not read the config of %1"
+msgstr ""
+
+#: src/core/dockerparser.cpp:290
 #, kde-format
 msgctxt "duration"
 msgid "less than a second"
 msgstr ""
 
-#: src/core/dockerparser.cpp:249
+#: src/core/dockerparser.cpp:293
 #, kde-format
 msgctxt "duration"
 msgid "about a minute"
 msgstr ""
 
-#: src/core/dockerparser.cpp:252
+#: src/core/dockerparser.cpp:296
 #, kde-format
 msgctxt "duration"
 msgid "about an hour"
 msgstr ""
 
-#: src/core/dockerparser.cpp:262
+#: src/core/dockerparser.cpp:306
 #, kde-format
 msgctxt "duration"
 msgid "1 second"
@@ -314,7 +440,7 @@ msgid_plural "%1 seconds"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/core/dockerparser.cpp:265
+#: src/core/dockerparser.cpp:309
 #, kde-format
 msgctxt "duration"
 msgid "1 minute"
@@ -322,7 +448,7 @@ msgid_plural "%1 minutes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/core/dockerparser.cpp:268
+#: src/core/dockerparser.cpp:312
 #, kde-format
 msgctxt "duration"
 msgid "1 hour"
@@ -330,7 +456,7 @@ msgid_plural "%1 hours"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/core/dockerparser.cpp:271
+#: src/core/dockerparser.cpp:315
 #, kde-format
 msgctxt "duration"
 msgid "1 day"
@@ -338,7 +464,7 @@ msgid_plural "%1 days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/core/dockerparser.cpp:274
+#: src/core/dockerparser.cpp:318
 #, kde-format
 msgctxt "duration"
 msgid "1 week"
@@ -346,7 +472,7 @@ msgid_plural "%1 weeks"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/core/dockerparser.cpp:277
+#: src/core/dockerparser.cpp:321
 #, kde-format
 msgctxt "duration"
 msgid "1 month"
@@ -354,7 +480,7 @@ msgid_plural "%1 months"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/core/dockerparser.cpp:279
+#: src/core/dockerparser.cpp:323
 #, kde-format
 msgctxt "duration"
 msgid "1 year"
@@ -362,136 +488,136 @@ msgid_plural "%1 years"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/core/dockerparser.cpp:290
+#: src/core/dockerparser.cpp:334
 #, kde-format
 msgctxt "relative time in the past; %1 is a duration such as '3 days'"
 msgid "%1 ago"
 msgstr ""
 
-#: src/core/dockerparser.cpp:304
+#: src/core/dockerparser.cpp:348
 #, kde-format
 msgctxt "container status; %1 is a duration"
 msgid "Up %1 (healthy)"
 msgstr ""
 
-#: src/core/dockerparser.cpp:307
+#: src/core/dockerparser.cpp:351
 #, kde-format
 msgctxt "container status; %1 is a duration"
 msgid "Up %1 (unhealthy)"
 msgstr ""
 
-#: src/core/dockerparser.cpp:310
+#: src/core/dockerparser.cpp:354
 #, kde-format
 msgctxt "container status; %1 is a duration"
 msgid "Up %1 (health check starting)"
 msgstr ""
 
-#: src/core/dockerparser.cpp:313
+#: src/core/dockerparser.cpp:357
 #, kde-format
 msgctxt "container status; %1 is a duration"
 msgid "Paused (up %1)"
 msgstr ""
 
-#: src/core/dockerparser.cpp:315
+#: src/core/dockerparser.cpp:359
 #, kde-format
 msgctxt "container status; %1 is a duration"
 msgid "Up %1"
 msgstr ""
 
-#: src/core/dockerparser.cpp:318
+#: src/core/dockerparser.cpp:362
 #, kde-format
 msgctxt "container status; %1 is the exit code, %2 a duration"
 msgid "Exited with code %1, %2 ago"
 msgstr ""
 
-#: src/core/dockerparser.cpp:321
+#: src/core/dockerparser.cpp:365
 #, kde-format
 msgctxt "container status; %1 is the exit code, %2 a duration"
 msgid "Restarting (exit code %1, %2 ago)"
 msgstr ""
 
-#: src/core/dockerparser.cpp:324
+#: src/core/dockerparser.cpp:368
 #, kde-format
 msgctxt "container status"
 msgid "Created, never started"
 msgstr ""
 
-#: src/core/dockerparser.cpp:327
+#: src/core/dockerparser.cpp:371
 #, kde-format
 msgctxt "container status"
 msgid "Removal in progress"
 msgstr ""
 
-#: src/core/dockerparser.cpp:330
+#: src/core/dockerparser.cpp:374
 #, kde-format
 msgctxt "container status"
 msgid "Dead"
 msgstr ""
 
-#: src/core/dockerparser.cpp:338
+#: src/core/dockerparser.cpp:382
 #, kde-format
 msgctxt "docker disk usage type"
 msgid "Images"
 msgstr ""
 
-#: src/core/dockerparser.cpp:341
+#: src/core/dockerparser.cpp:385
 #, kde-format
 msgctxt "docker disk usage type"
 msgid "Containers"
 msgstr ""
 
-#: src/core/dockerparser.cpp:344
+#: src/core/dockerparser.cpp:388
 #, kde-format
 msgctxt "docker disk usage type"
 msgid "Local volumes"
 msgstr ""
 
-#: src/core/dockerparser.cpp:347
+#: src/core/dockerparser.cpp:391
 #, kde-format
 msgctxt "docker disk usage type"
 msgid "Build cache"
 msgstr ""
 
-#: src/core/dockerparser.cpp:355
+#: src/core/dockerparser.cpp:399
 #, kde-format
 msgid "The \"docker\" command was not found. Install Docker to use KDock."
 msgstr ""
 
-#: src/core/dockerparser.cpp:359
+#: src/core/dockerparser.cpp:403
 #, kde-format
 msgid ""
 "Permission denied while connecting to the Docker socket. Add your user to "
 "the \"docker\" group and log in again, or use rootless Docker."
 msgstr ""
 
-#: src/core/dockerparser.cpp:364
+#: src/core/dockerparser.cpp:408
 #, kde-format
 msgid ""
 "Cannot connect to the Docker daemon. Start the Docker service and try again."
 msgstr ""
 
-#: src/core/dockerparser.cpp:368
+#: src/core/dockerparser.cpp:412
 #, kde-format
 msgid "Docker daemon is not running."
 msgstr ""
 
-#: src/core/dockerparser.cpp:370
+#: src/core/dockerparser.cpp:414
 #, kde-format
 msgctxt "%1 is an untranslated message from Docker"
 msgid "Docker reported: %1"
 msgstr ""
 
-#: src/core/dockerparser.cpp:377
+#: src/core/dockerparser.cpp:421
 #, kde-format
 msgid "the \"docker\" command was not found"
 msgstr ""
 
-#: src/core/dockerparser.cpp:379
+#: src/core/dockerparser.cpp:423
 #, kde-format
 msgid "permission denied on the Docker socket"
 msgstr ""
 
-#: src/core/dockerparser.cpp:386
+#: src/core/dockerparser.cpp:430
 #, kde-format
 msgctxt ""
 "%1 says what failed, %2 is the reason (often an untranslated message from "
@@ -499,7 +625,154 @@ msgctxt ""
 msgid "%1: %2"
 msgstr ""
 
-#: src/app/qml/ContainersPage.qml:9 src/app/qml/Main.qml:128
+#: src/app/qml/ComposeOutputSheet.qml:9
+msgid "Compose output"
+msgstr ""
+
+#: src/app/qml/ComposeOutputSheet.qml:17 src/app/qml/LogsSheet.qml:28
+msgid "Copy"
+msgstr ""
+
+#: src/app/qml/ComposeOutputSheet.qml:23
+msgid "Output copied to clipboard"
+msgstr ""
+
+#: src/app/qml/ComposePage.qml:10 src/app/qml/Main.qml:137
+msgid "Compose"
+msgstr ""
+
+#: src/app/qml/ComposePage.qml:16 src/app/qml/ComposePage.qml:39
+#: src/app/qml/ComposePage.qml:90
+msgid "Add Compose File"
+msgstr ""
+
+#: src/app/qml/ComposePage.qml:34
+msgid "Filter stacks by name…"
+msgstr ""
+
+#: src/app/qml/ComposePage.qml:48
+msgid "Choose a Docker Compose file"
+msgstr ""
+
+#: src/app/qml/ComposePage.qml:49
+msgid "All files (*)"
+msgstr ""
+
+#: src/app/qml/ComposePage.qml:49
+msgid "Compose files (*.yml *.yaml)"
+msgstr ""
+
+#: src/app/qml/ComposePage.qml:65
+msgid "View output"
+msgstr ""
+
+#: src/app/qml/ComposePage.qml:78 src/app/qml/ContainersPage.qml:63
+#: src/app/qml/ImagesPage.qml:70 src/app/qml/NetworksPage.qml:44
+#: src/app/qml/SystemPage.qml:34 src/app/qml/VolumesPage.qml:44
+msgid "Docker daemon is not running"
+msgstr ""
+
+#: src/app/qml/ComposePage.qml:86
+msgid "No Compose stacks"
+msgstr ""
+
+#: src/app/qml/ComposePage.qml:87
+msgid ""
+"Running stacks appear here automatically. Use “Add Compose File” to register "
+"a docker-compose.yml so you can start it and manage it from KDock."
+msgstr ""
+
+#: src/app/qml/ComposePage.qml:145
+msgid "%1 running"
+msgid_plural "%1 running"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/app/qml/ComposePage.qml:146
+msgid "stopped"
+msgstr ""
+
+#: src/app/qml/ComposePage.qml:148
+msgctxt "running out of total services"
+msgid "%1 / %2"
+msgstr ""
+
+#: src/app/qml/ComposePage.qml:163
+msgid "saved"
+msgstr ""
+
+#: src/app/qml/ComposePage.qml:179
+msgid "The compose file was not found at this path"
+msgstr ""
+
+#: src/app/qml/ComposePage.qml:184
+msgid "(no compose file on disk — discovered from the engine)"
+msgstr ""
+
+#: src/app/qml/ComposePage.qml:203
+msgid "Up"
+msgstr ""
+
+#: src/app/qml/ComposePage.qml:210 src/app/qml/ContainersPage.qml:188
+msgid "Stop"
+msgstr ""
+
+#: src/app/qml/ComposePage.qml:217 src/app/qml/ContainersPage.qml:208
+msgid "Restart"
+msgstr ""
+
+#: src/app/qml/ComposePage.qml:227
+msgid "Pull images"
+msgstr ""
+
+#: src/app/qml/ComposePage.qml:234
+msgid "Logs"
+msgstr ""
+
+#: src/app/qml/ComposePage.qml:241
+msgid "Inspect merged config"
+msgstr ""
+
+#: src/app/qml/ComposePage.qml:247
+msgid "More actions"
+msgstr ""
+
+#: src/app/qml/ComposePage.qml:254
+msgid "Start (existing containers)"
+msgstr ""
+
+#: src/app/qml/ComposePage.qml:260
+msgid "Down (stop and remove)"
+msgstr ""
+
+#: src/app/qml/ComposePage.qml:270
+msgid "Down + remove volumes (deletes data)"
+msgstr ""
+
+#: src/app/qml/ComposePage.qml:281
+msgid "Remove from list"
+msgstr ""
+
+#: src/app/qml/ComposePage.qml:298
+msgid "Remove stack"
+msgstr ""
+
+#: src/app/qml/ComposePage.qml:299
+msgid ""
+"Stop and remove the containers and networks of “%1”? Named volumes are kept."
+msgstr ""
+
+#: src/app/qml/ComposePage.qml:308
+msgid "Remove stack and volumes"
+msgstr ""
+
+#: src/app/qml/ComposePage.qml:309
+msgid ""
+"Remove “%1” INCLUDING its named volumes? This permanently deletes the "
+"stack's data and cannot be undone."
+msgstr ""
+
+#: src/app/qml/ContainersPage.qml:9 src/app/qml/Main.qml:136
 msgid "Containers"
 msgstr ""
 
@@ -523,12 +796,6 @@ msgstr ""
 msgid "Stopped (%1)"
 msgstr ""
 
-#: src/app/qml/ContainersPage.qml:63 src/app/qml/ImagesPage.qml:70
-#: src/app/qml/NetworksPage.qml:44 src/app/qml/SystemPage.qml:34
-#: src/app/qml/VolumesPage.qml:44
-msgid "Docker daemon is not running"
-msgstr ""
-
 #: src/app/qml/ContainersPage.qml:67 src/app/qml/SystemPage.qml:38
 msgid "Start Docker Service"
 msgstr ""
@@ -538,15 +805,13 @@ msgid "No containers found"
 msgstr ""
 
 #: src/app/qml/ContainersPage.qml:79
-msgid "Run a container from an image or start a Docker Compose stack."
+msgid ""
+"Run a container from an image, or open the Compose page to start a Docker "
+"Compose stack."
 msgstr ""
 
 #: src/app/qml/ContainersPage.qml:181
 msgid "Start"
-msgstr ""
-
-#: src/app/qml/ContainersPage.qml:188
-msgid "Stop"
 msgstr ""
 
 #: src/app/qml/ContainersPage.qml:195
@@ -555,10 +820,6 @@ msgstr ""
 
 #: src/app/qml/ContainersPage.qml:202
 msgid "Pause"
-msgstr ""
-
-#: src/app/qml/ContainersPage.qml:208
-msgid "Restart"
 msgstr ""
 
 #: src/app/qml/ContainersPage.qml:215
@@ -598,7 +859,7 @@ msgstr ""
 msgid "Are you sure you want to remove container \"%1\"?"
 msgstr ""
 
-#: src/app/qml/ImagesPage.qml:9 src/app/qml/Main.qml:129
+#: src/app/qml/ImagesPage.qml:9 src/app/qml/Main.qml:138
 msgid "Images"
 msgstr ""
 
@@ -665,10 +926,6 @@ msgstr ""
 msgid "Follow"
 msgstr ""
 
-#: src/app/qml/LogsSheet.qml:28
-msgid "Copy"
-msgstr ""
-
 #: src/app/qml/LogsSheet.qml:34
 msgid "Logs copied to clipboard"
 msgstr ""
@@ -677,43 +934,43 @@ msgstr ""
 msgid "Clear"
 msgstr ""
 
-#: src/app/qml/Main.qml:107
+#: src/app/qml/Main.qml:115
 msgid "Docker %1"
 msgstr ""
 
-#: src/app/qml/Main.qml:108
+#: src/app/qml/Main.qml:116
 msgid "Daemon offline"
 msgstr ""
 
-#: src/app/qml/Main.qml:130 src/app/qml/VolumesPage.qml:9
+#: src/app/qml/Main.qml:139 src/app/qml/VolumesPage.qml:9
 msgid "Volumes"
 msgstr ""
 
-#: src/app/qml/Main.qml:131 src/app/qml/NetworksPage.qml:9
+#: src/app/qml/Main.qml:140 src/app/qml/NetworksPage.qml:9
 msgid "Networks"
 msgstr ""
 
-#: src/app/qml/Main.qml:132
+#: src/app/qml/Main.qml:141
 msgid "System"
 msgstr ""
 
-#: src/app/qml/Main.qml:182
+#: src/app/qml/Main.qml:191
 msgid "Pulling image…"
 msgstr ""
 
-#: src/app/qml/Main.qml:183
+#: src/app/qml/Main.qml:192
 msgid "Running action…"
 msgstr ""
 
-#: src/app/qml/Main.qml:184
+#: src/app/qml/Main.qml:193
 msgid "Auto-refresh: 5s"
 msgstr ""
 
-#: src/app/qml/Main.qml:184
+#: src/app/qml/Main.qml:193
 msgid "Sample data: nothing is changed"
 msgstr ""
 
-#: src/app/qml/Main.qml:192
+#: src/app/qml/Main.qml:201
 msgid "Refresh Now"
 msgstr ""
 

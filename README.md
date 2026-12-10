@@ -45,13 +45,20 @@ All screenshots use the built-in sample data (see [Sample data](#sample-data)); 
    * **Open in the browser** the first web port published on the local machine (`http://localhost:<port>`).
    * **Inspect**: the full `docker inspect` JSON, with a copy button.
    * Search by name, image, Compose project or ID, and filter by All / Running / Stopped.
-2. **Run a container** from any image: name, ports, environment variables, volumes, restart policy and auto-remove (`--rm`).
-3. **Images**: local images with tag, size and age; **pull** with progress; run, inspect and remove.
-4. **Volumes**: driver and mount point; inspect, remove (with a warning that the data is lost) and prune unused volumes.
-5. **Networks**: driver and scope; the built-in `bridge`, `host` and `none` networks are marked and cannot be removed; inspect, remove and prune unused networks.
-6. **System**: engine version, operating system, storage driver, Docker root folder, container totals, **disk usage** (`docker system df`) and **Prune System** (stopped containers, unused networks, dangling images and build cache; volumes are kept).
-7. **When Docker is not available**, KDock explains why (not installed, no permission on the socket, daemon stopped) and offers **Start Docker Service**, which runs `systemctl start docker` through polkit.
-8. **Plasma integration**: Breeze look, system tray icon with the number of running containers (click to show or hide the window; menu with Refresh and Quit), single instance, automatic refresh every 5 seconds.
+2. **Compose**
+   * Running **stacks are discovered automatically** (`docker compose ls`) and grouped with their running/total service counts.
+   * **Add a `docker-compose.yml`** from disk to register a stack; KDock validates it and remembers it between sessions, so you can start a stack that is currently down.
+   * **Up** (`up -d`), **Stop**, **Start**, **Restart**, and **Down** (with an optional *remove volumes* that warns it deletes data), each confirmed where it is destructive.
+   * **Pull images** for the whole stack (`docker compose pull`), with live output.
+   * **Live aggregated logs** of every service, and **Inspect** the merged configuration (`docker compose config`).
+   * **Remove from list** a saved stack without touching its containers.
+3. **Run a container** from any image: name, ports, environment variables, volumes, restart policy and auto-remove (`--rm`).
+4. **Images**: local images with tag, size and age; **pull** with progress; run, inspect and remove.
+5. **Volumes**: driver and mount point; inspect, remove (with a warning that the data is lost) and prune unused volumes.
+6. **Networks**: driver and scope; the built-in `bridge`, `host` and `none` networks are marked and cannot be removed; inspect, remove and prune unused networks.
+7. **System**: engine version, operating system, storage driver, Docker root folder, container totals, **disk usage** (`docker system df`) and **Prune System** (stopped containers, unused networks, dangling images and build cache; volumes are kept).
+8. **When Docker is not available**, KDock explains why (not installed, no permission on the socket, daemon stopped) and offers **Start Docker Service**, which runs `systemctl start docker` through polkit.
+9. **Plasma integration**: Breeze look, system tray icon with the number of running containers (click to show or hide the window; menu with Refresh and Quit), single instance, automatic refresh every 5 seconds.
 
 ## Install
 

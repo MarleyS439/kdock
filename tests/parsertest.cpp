@@ -43,6 +43,47 @@ private Q_SLOTS:
         QVERIFY(list[1].composeProject.isEmpty());
     }
 
+    void parsesComposeProjects()
+    {
+        const QByteArray out =
+            R"json([{"Name":"webshop","Status":"running(4)","ConfigFiles":"/home/me/webshop/docker-compose.yml"},)json"
+            R"json({"Name":"blog","Status":"running(1), exited(2)","ConfigFiles":"/srv/blog/compose.yaml"}])json";
+        const auto list = parseComposeProjects(out);
+        QCOMPARE(list.size(), 2);
+        QCOMPARE(list[0].name, QStringLiteral("webshop"));
+        QCOMPARE(list[0].status, QStringLiteral("running(4)"));
+        QCOMPARE(list[0].configFiles, QStringLiteral("/home/me/webshop/docker-compose.yml"));
+        QCOMPARE(list[1].name, QStringLiteral("blog"));
+    }
+
+    void parsesEmptyComposeProjects()
+    {
+        QCOMPARE(parseComposeProjects(QByteArray()).size(), 0);
+        QCOMPARE(parseComposeProjects(QByteArrayLiteral("[]")).size(), 0);
+        QCOMPARE(parseComposeProjects(QByteArrayLiteral("not json")).size(), 0);
+    }
+
+    void parsesComposeStatusCounts_data()
+    {
+        QTest::addColumn<QString>("status");
+        QTest::addColumn<int>("running");
+        QTest::addColumn<int>("total");
+        QTest::newRow("all running") << QStringLiteral("running(4)") << 4 << 4;
+        QTest::newRow("mixed") << QStringLiteral("running(1), exited(2)") << 1 << 3;
+        QTest::newRow("none running") << QStringLiteral("exited(3)") << 0 << 3;
+        QTest::newRow("empty") << QString() << 0 << 0;
+    }
+
+    void parsesComposeStatusCounts()
+    {
+        QFETCH(QString, status);
+        QFETCH(int, running);
+        QFETCH(int, total);
+        const auto counts = parseComposeStatusCounts(status);
+        QCOMPARE(counts.running, running);
+        QCOMPARE(counts.total, total);
+    }
+
     void extractsHttpPort_data()
     {
         QTest::addColumn<QString>("ports");

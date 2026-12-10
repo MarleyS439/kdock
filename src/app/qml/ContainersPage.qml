@@ -76,7 +76,7 @@ Kirigami.ScrollablePage {
             visible: dockerClient.daemonRunning && dockerClient.totalContainers === 0
             icon.name: "package-x-generic"
             text: i18n("No containers found")
-            explanation: i18n("Run a container from an image or start a Docker Compose stack.")
+            explanation: i18n("Run a container from an image, or open the Compose page to start a Docker Compose stack.")
             helpfulAction: Kirigami.Action {
                 icon.name: "list-add"
                 text: i18n("Run Container")

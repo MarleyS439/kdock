@@ -7,9 +7,18 @@
 #include <KLocalizedString>
 
 #include <QDesktopServices>
+#include <QDir>
+#include <QFileInfo>
+#include <QHash>
 #include <QJsonDocument>
+#include <QJsonObject>
+#include <QRegularExpression>
+#include <QSettings>
 #include <QStandardPaths>
 #include <QUrl>
+
+#include <algorithm>
+#include <utility>
 
 using DockerParser::describeCommandError;
 using DockerParser::firstNonEmptyLine;
@@ -20,9 +29,12 @@ DockerClient::DockerClient(bool sampleData, QObject *parent)
     , m_images(new ImageModel(this))
     , m_volumes(new ResourceModel(this))
     , m_networks(new ResourceModel(this))
+    , m_compose(new ComposeModel(this))
     , m_refreshTimer(new QTimer(this))
     , m_sampleData(sampleData)
 {
+    loadSavedComposeFiles();
+
     m_refreshTimer->setInterval(5000);
     connect(m_refreshTimer, &QTimer::timeout, this, &DockerClient::refreshAll);
     m_refreshTimer->start();
@@ -36,6 +48,10 @@ DockerClient::~DockerClient()
     if (m_pullProcess) {
         m_pullProcess->kill();
         m_pullProcess->waitForFinished(1000);
+    }
+    if (m_composeProcess) {
+        m_composeProcess->kill();
+        m_composeProcess->waitForFinished(1000);
     }
 }
 
@@ -113,6 +129,7 @@ void DockerClient::refreshAll()
             m_stoppedCount = 0;
             m_totalContainers = 0;
             m_diskUsageItems.clear();
+            rebuildComposeModel({});
             Q_EMIT stateChanged();
             Q_EMIT countsChanged();
             Q_EMIT diskUsageChanged();
@@ -133,6 +150,7 @@ void DockerClient::refreshAll()
         fetchVolumes();
         fetchNetworks();
         fetchSystemDf();
+        fetchComposeProjects();
     }, false);
 }
 
@@ -338,12 +356,19 @@ void DockerClient::openShell(const QString &id)
 
 void DockerClient::openLogs(const QString &id, const QString &name)
 {
+    startLogsProcess({QStringLiteral("logs"), QStringLiteral("-f"), QStringLiteral("--tail"), QStringLiteral("300"), id},
+                     name,
+                     m_sampleData ? SampleData::logs(name) : QString());
+}
+
+void DockerClient::startLogsProcess(const QStringList &dockerArgs, const QString &name, const QString &sampleText)
+{
     stopLogs();
     m_logsText.clear();
     m_logsContainerName = name;
 
     if (m_sampleData) {
-        m_logsText = SampleData::logs(name);
+        m_logsText = sampleText;
         Q_EMIT logsChanged();
         return;
     }
@@ -381,7 +406,7 @@ void DockerClient::openLogs(const QString &id, const QString &name)
     });
 
     Q_EMIT logsChanged();
-    proc->start(QStringLiteral("docker"), {QStringLiteral("logs"), QStringLiteral("-f"), QStringLiteral("--tail"), QStringLiteral("300"), id});
+    proc->start(QStringLiteral("docker"), dockerArgs);
 }
 
 void DockerClient::stopLogs()
@@ -548,4 +573,313 @@ void DockerClient::openUrl(const QString &url)
         return;
     }
     QDesktopServices::openUrl(target);
+}
+
+// ---------------------------------------------------------------------------
+// Docker Compose
+// ---------------------------------------------------------------------------
+
+QStringList DockerClient::composeBaseArgs(const QString &name, const QString &configFiles) const
+{
+    QStringList args{QStringLiteral("compose")};
+    if (!name.isEmpty()) {
+        args << QStringLiteral("--project-name") << name;
+    }
+    static const QRegularExpression separators(QStringLiteral("\\s*,\\s*"));
+    const auto files = configFiles.split(separators, Qt::SkipEmptyParts);
+    for (const QString &file : files) {
+        const QString trimmed = file.trimmed();
+        if (!trimmed.isEmpty()) {
+            args << QStringLiteral("--file") << trimmed;
+        }
+    }
+    return args;
+}
+
+void DockerClient::loadSavedComposeFiles()
+{
+    m_savedCompose.clear();
+    QSettings settings(QStringLiteral("kdock"), QStringLiteral("kdock"));
+    const int count = settings.beginReadArray(QStringLiteral("composeProjects"));
+    for (int i = 0; i < count; ++i) {
+        settings.setArrayIndex(i);
+        const QString name = settings.value(QStringLiteral("name")).toString();
+        const QString path = settings.value(QStringLiteral("path")).toString();
+        if (!name.isEmpty() && !path.isEmpty()) {
+            m_savedCompose.append({name, path});
+        }
+    }
+    settings.endArray();
+}
+
+void DockerClient::saveSavedComposeFiles()
+{
+    QSettings settings(QStringLiteral("kdock"), QStringLiteral("kdock"));
+    settings.beginWriteArray(QStringLiteral("composeProjects"));
+    for (int i = 0; i < m_savedCompose.size(); ++i) {
+        settings.setArrayIndex(i);
+        settings.setValue(QStringLiteral("name"), m_savedCompose.at(i).first);
+        settings.setValue(QStringLiteral("path"), m_savedCompose.at(i).second);
+    }
+    settings.endArray();
+}
+
+void DockerClient::fetchComposeProjects()
+{
+    runDockerCommand({QStringLiteral("compose"), QStringLiteral("ls"), QStringLiteral("--all"), QStringLiteral("--format"), QStringLiteral("json")},
+                     [this](int exitCode, const QByteArray &out, const QByteArray &) {
+        QVector<DockerParser::ComposeProjectInfo> projects;
+        if (exitCode == 0) {
+            projects = DockerParser::parseComposeProjects(out);
+        }
+        rebuildComposeModel(projects);
+        Q_EMIT countsChanged();
+    }, false);
+}
+
+void DockerClient::rebuildComposeModel(const QVector<DockerParser::ComposeProjectInfo> &lsProjects)
+{
+    QVector<ComposeItem> items;
+    QHash<QString, int> indexByName; // project name -> position in items
+
+    for (const auto &project : lsProjects) {
+        ComposeItem item;
+        item.name = project.name;
+        item.configFiles = project.configFiles;
+        item.configPath = project.configFiles.section(QLatin1Char(','), 0, 0).trimmed();
+        item.status = project.status;
+        const auto counts = DockerParser::parseComposeStatusCounts(project.status);
+        item.runningCount = counts.running;
+        item.totalCount = counts.total;
+        item.fileExists = !item.configPath.isEmpty() && QFileInfo::exists(item.configPath);
+        indexByName.insert(item.name, items.size());
+        items.append(item);
+    }
+
+    // Merge in the user's saved projects: mark the ones already discovered, and
+    // add the ones that are down (not reported by `docker compose ls`).
+    for (const auto &saved : std::as_const(m_savedCompose)) {
+        const QString &name = saved.first;
+        const QString &path = saved.second;
+        if (indexByName.contains(name)) {
+            ComposeItem &existing = items[indexByName.value(name)];
+            existing.isSaved = true;
+            if (existing.configPath.isEmpty()) {
+                existing.configPath = path;
+                existing.configFiles = path;
+                existing.fileExists = QFileInfo::exists(path);
+            }
+            continue;
+        }
+        ComposeItem item;
+        item.name = name;
+        item.configPath = path;
+        item.configFiles = path;
+        item.isSaved = true;
+        item.fileExists = QFileInfo::exists(path);
+        indexByName.insert(name, items.size());
+        items.append(item);
+    }
+
+    std::sort(items.begin(), items.end(), [](const ComposeItem &a, const ComposeItem &b) {
+        return a.name.localeAwareCompare(b.name) < 0;
+    });
+    m_compose->setItems(items);
+}
+
+void DockerClient::addComposeFile(const QString &path)
+{
+    QString local = path;
+    if (local.startsWith(QLatin1String("file://"))) {
+        local = QUrl(local).toLocalFile();
+    }
+    local = QFileInfo(local).absoluteFilePath();
+    if (local.isEmpty() || !QFileInfo::exists(local)) {
+        Q_EMIT toastRequested(i18n("Compose file not found"), QStringLiteral("negative"));
+        return;
+    }
+    for (const auto &saved : std::as_const(m_savedCompose)) {
+        if (saved.second == local) {
+            Q_EMIT toastRequested(i18n("This Compose file is already in the list"), QStringLiteral("information"));
+            return;
+        }
+    }
+
+    // Validate the file and read the project name from the merged configuration.
+    QStringList args = composeBaseArgs(QString(), local);
+    args << QStringLiteral("config") << QStringLiteral("--format") << QStringLiteral("json");
+    runDockerCommand(args, [this, local](int exitCode, const QByteArray &out, const QByteArray &err) {
+        if (exitCode != 0) {
+            Q_EMIT toastRequested(describeCommandError(i18n("Not a valid Compose file"), exitCode, err), QStringLiteral("negative"));
+            return;
+        }
+        QString name = QJsonDocument::fromJson(out).object().value(QLatin1String("name")).toString();
+        if (name.isEmpty()) {
+            name = QFileInfo(local).absoluteDir().dirName().toLower();
+        }
+        if (name.isEmpty()) {
+            name = QStringLiteral("compose");
+        }
+        m_savedCompose.append({name, local});
+        saveSavedComposeFiles();
+        Q_EMIT toastRequested(i18n("Added Compose project %1", name), QStringLiteral("positive"));
+        refreshAll();
+    });
+}
+
+void DockerClient::removeSavedComposeFile(const QString &name)
+{
+    bool removed = false;
+    for (int i = m_savedCompose.size() - 1; i >= 0; --i) {
+        if (m_savedCompose.at(i).first == name) {
+            m_savedCompose.removeAt(i);
+            removed = true;
+        }
+    }
+    if (removed) {
+        saveSavedComposeFiles();
+        Q_EMIT toastRequested(i18n("Removed %1 from the list (containers were not touched)", name), QStringLiteral("information"));
+        refreshAll();
+    }
+}
+
+void DockerClient::runComposeStream(const QString &name,
+                                    const QString &configFiles,
+                                    const QStringList &sub,
+                                    const QString &title,
+                                    const QString &successMessage,
+                                    const QString &failureMessage)
+{
+    if (m_composeProcess) {
+        Q_EMIT toastRequested(i18n("Another Compose operation is already running"), QStringLiteral("information"));
+        return;
+    }
+
+    m_composeTitle = title;
+    m_composeOutput = title + QLatin1Char('\n');
+    Q_EMIT composeChanged();
+    Q_EMIT composeOperationStarted();
+
+    if (m_sampleData) {
+        m_composeOutput += i18n("(sample data: nothing was changed)") + QLatin1Char('\n');
+        Q_EMIT composeChanged();
+        Q_EMIT toastRequested(i18nc("%1 is a success message", "%1 (sample data: nothing was changed)", successMessage), QStringLiteral("positive"));
+        return;
+    }
+
+    QStringList args = composeBaseArgs(name, configFiles);
+    args << sub;
+
+    auto *proc = new QProcess(this);
+    m_composeProcess = proc;
+    proc->setProcessChannelMode(QProcess::MergedChannels);
+    Q_EMIT composeChanged();
+
+    connect(proc, &QProcess::readyReadStandardOutput, this, [this, proc]() {
+        m_composeOutput.append(QString::fromUtf8(proc->readAllStandardOutput()));
+        if (m_composeOutput.size() > 250000) {
+            m_composeOutput = m_composeOutput.right(200000);
+        }
+        Q_EMIT composeChanged();
+    });
+
+    connect(proc, &QProcess::finished, this, [this, proc, successMessage, failureMessage](int exitCode, QProcess::ExitStatus) {
+        if (m_composeProcess == proc) {
+            m_composeProcess = nullptr;
+        }
+        proc->deleteLater();
+        Q_EMIT composeChanged();
+        if (exitCode == 0) {
+            Q_EMIT toastRequested(successMessage, QStringLiteral("positive"));
+            refreshAll();
+        } else {
+            const auto lines = m_composeOutput.trimmed().split(QLatin1Char('\n'));
+            Q_EMIT toastRequested(describeCommandError(failureMessage, exitCode, lines.isEmpty() ? QByteArray() : lines.last().toUtf8()),
+                                  QStringLiteral("negative"));
+        }
+    });
+
+    connect(proc, &QProcess::errorOccurred, this, [this, proc, failureMessage](QProcess::ProcessError error) {
+        if (error == QProcess::FailedToStart && m_composeProcess == proc) {
+            m_composeProcess = nullptr;
+            proc->deleteLater();
+            Q_EMIT composeChanged();
+            Q_EMIT toastRequested(describeCommandError(failureMessage, -1, {}), QStringLiteral("negative"));
+        }
+    });
+
+    proc->start(QStringLiteral("docker"), args);
+}
+
+void DockerClient::composeUp(const QString &name, const QString &configFiles)
+{
+    runComposeStream(name, configFiles, {QStringLiteral("up"), QStringLiteral("-d"), QStringLiteral("--remove-orphans")},
+                     i18n("Starting stack %1…", name), i18n("Stack %1 is up", name), i18n("Could not start stack %1", name));
+}
+
+void DockerClient::composePull(const QString &name, const QString &configFiles)
+{
+    runComposeStream(name, configFiles, {QStringLiteral("pull")},
+                     i18n("Pulling images for %1…", name), i18n("Pulled images for %1", name), i18n("Could not pull images for %1", name));
+}
+
+void DockerClient::composeDown(const QString &name, const QString &configFiles, bool removeVolumes)
+{
+    QStringList sub{QStringLiteral("down"), QStringLiteral("--remove-orphans")};
+    if (removeVolumes) {
+        sub << QStringLiteral("--volumes");
+    }
+    runComposeStream(name, configFiles, sub,
+                     removeVolumes ? i18n("Removing stack %1 and its volumes…", name) : i18n("Removing stack %1…", name),
+                     i18n("Removed stack %1", name), i18n("Could not remove stack %1", name));
+}
+
+void DockerClient::composeStop(const QString &name, const QString &configFiles)
+{
+    QStringList args = composeBaseArgs(name, configFiles);
+    args << QStringLiteral("stop");
+    runSimpleAction(args, i18n("Stopped stack %1", name), i18n("Could not stop stack %1", name));
+}
+
+void DockerClient::composeStart(const QString &name, const QString &configFiles)
+{
+    QStringList args = composeBaseArgs(name, configFiles);
+    args << QStringLiteral("start");
+    runSimpleAction(args, i18n("Started stack %1", name), i18n("Could not start stack %1", name));
+}
+
+void DockerClient::composeRestart(const QString &name, const QString &configFiles)
+{
+    QStringList args = composeBaseArgs(name, configFiles);
+    args << QStringLiteral("restart");
+    runSimpleAction(args, i18n("Restarted stack %1", name), i18n("Could not restart stack %1", name));
+}
+
+void DockerClient::openComposeLogs(const QString &name, const QString &configFiles)
+{
+    QStringList args = composeBaseArgs(name, configFiles);
+    args << QStringLiteral("logs") << QStringLiteral("--follow") << QStringLiteral("--tail") << QStringLiteral("300");
+    startLogsProcess(args, i18n("Compose: %1", name), m_sampleData ? SampleData::logs(name) : QString());
+}
+
+void DockerClient::inspectComposeConfig(const QString &name, const QString &configFiles)
+{
+    QStringList args = composeBaseArgs(name, configFiles);
+    args << QStringLiteral("config");
+    runDockerCommand(args, [this, name](int exitCode, const QByteArray &out, const QByteArray &err) {
+        if (exitCode == 0) {
+            m_inspectTitle = i18n("Compose config: %1", name);
+            m_inspectText = QString::fromUtf8(out);
+            Q_EMIT inspectChanged();
+            Q_EMIT inspectReady();
+        } else {
+            Q_EMIT toastRequested(describeCommandError(i18n("Could not read the config of %1", name), exitCode, err), QStringLiteral("negative"));
+        }
+    });
+}
+
+void DockerClient::clearComposeOutput()
+{
+    m_composeOutput.clear();
+    Q_EMIT composeChanged();
 }

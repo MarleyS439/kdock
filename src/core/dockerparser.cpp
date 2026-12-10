@@ -3,6 +3,7 @@
 
 #include <KLocalizedString>
 
+#include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QRegularExpression>
@@ -203,6 +204,49 @@ QVariantList parseSystemDf(const QByteArray &jsonLines)
         items.append(map);
     }
     return items;
+}
+
+QVector<ComposeProjectInfo> parseComposeProjects(const QByteArray &json)
+{
+    QVector<ComposeProjectInfo> list;
+    const auto doc = QJsonDocument::fromJson(json.trimmed());
+    QJsonArray array;
+    if (doc.isArray()) {
+        array = doc.array();
+    } else if (doc.isObject()) {
+        // Tolerate a single object, just in case.
+        array.append(doc.object());
+    }
+    for (const auto &value : array) {
+        if (!value.isObject()) {
+            continue;
+        }
+        const auto obj = value.toObject();
+        ComposeProjectInfo project;
+        project.name = str(obj, "Name");
+        project.status = str(obj, "Status");
+        project.configFiles = str(obj, "ConfigFiles");
+        if (!project.name.isEmpty()) {
+            list.append(project);
+        }
+    }
+    return list;
+}
+
+ComposeCounts parseComposeStatusCounts(const QString &status)
+{
+    ComposeCounts counts;
+    static const QRegularExpression re(QStringLiteral("([A-Za-z]+)\\((\\d+)\\)"));
+    auto it = re.globalMatch(status);
+    while (it.hasNext()) {
+        const auto match = it.next();
+        const int n = match.captured(2).toInt();
+        counts.total += n;
+        if (match.captured(1).compare(QLatin1String("running"), Qt::CaseInsensitive) == 0) {
+            counts.running += n;
+        }
+    }
+    return counts;
 }
 
 int extractFirstHttpPort(const QString &portsText)
