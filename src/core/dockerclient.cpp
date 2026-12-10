@@ -651,7 +651,7 @@ void DockerClient::rebuildComposeModel(const QVector<DockerParser::ComposeProjec
         const auto counts = DockerParser::parseComposeStatusCounts(project.status);
         item.runningCount = counts.running;
         item.totalCount = counts.total;
-        item.fileExists = !item.configPath.isEmpty() && QFileInfo::exists(item.configPath);
+        item.fileExists = m_sampleData || (!item.configPath.isEmpty() && QFileInfo::exists(item.configPath));
         indexByName.insert(item.name, items.size());
         items.append(item);
     }
@@ -676,7 +676,7 @@ void DockerClient::rebuildComposeModel(const QVector<DockerParser::ComposeProjec
         item.configPath = path;
         item.configFiles = path;
         item.isSaved = true;
-        item.fileExists = QFileInfo::exists(path);
+        item.fileExists = m_sampleData || QFileInfo::exists(path);
         indexByName.insert(name, items.size());
         items.append(item);
     }

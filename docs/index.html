@@ -113,6 +113,7 @@
             </div>
             <div class="titlebar-tabs" role="tablist" aria-label="App screens">
               <button type="button" role="tab" aria-selected="true" class="win-tab active" data-screen="containers" data-i18n="tabContainers">Containers</button>
+              <button type="button" role="tab" aria-selected="false" class="win-tab" data-screen="compose" data-i18n="tabCompose">Compose</button>
               <button type="button" role="tab" aria-selected="false" class="win-tab" data-screen="images" data-i18n="tabImages">Images</button>
               <button type="button" role="tab" aria-selected="false" class="win-tab" data-screen="system" data-i18n="tabSystem">System</button>
             </div>
@@ -154,6 +155,18 @@
             </div>
             <p data-i18n="f1Desc">
               Running, paused, stopped and created containers with their image, status, published ports and Compose project, plus live CPU and memory use. Search by name, image, project or ID, and filter by state.
+            </p>
+          </article>
+
+          <article class="breeze-card accent-indigo">
+            <div class="card-header">
+              <span class="card-icon icon-indigo" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="9.75" width="18" height="4.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="15.5" width="18" height="4.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+              </span>
+              <h3 data-i18n="f7Title">Compose Stacks</h3>
+            </div>
+            <p data-i18n="f7Desc">
+              Running stacks are discovered automatically, or add a docker-compose.yml and KDock remembers it. Bring a stack up or down, start, stop, restart, pull its images and follow the logs of every service, with confirmation before anything is removed.
             </p>
           </article>
 
