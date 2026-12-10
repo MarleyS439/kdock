@@ -14,8 +14,8 @@ Kirigami.ApplicationWindow {
 
     property int currentSection: 0
 
-    readonly property var pageComponents: [containersPageComponent, imagesPageComponent, volumesPageComponent,
-                                           networksPageComponent, systemPageComponent]
+    readonly property var pageComponents: [containersPageComponent, composePageComponent, imagesPageComponent,
+                                           volumesPageComponent, networksPageComponent, systemPageComponent]
 
     function switchPage(sectionIndex) {
         currentSection = sectionIndex
@@ -27,7 +27,7 @@ Kirigami.ApplicationWindow {
 
     // Used by the screenshot mode (KDOCK_SCREENSHOT_SECTION).
     function openSection(name) {
-        const sections = ["containers", "images", "volumes", "networks", "system"]
+        const sections = ["containers", "compose", "images", "volumes", "networks", "system"]
         const index = sections.indexOf(name)
         if (index >= 0) {
             switchPage(index)
@@ -44,6 +44,11 @@ Kirigami.ApplicationWindow {
         logsSheet.open()
     }
 
+    function openComposeLogsFor(name, configFiles) {
+        dockerClient.openComposeLogs(name, configFiles)
+        logsSheet.open()
+    }
+
     Connections {
         target: dockerClient
         function onToastRequested(message, type) {
@@ -51,6 +56,9 @@ Kirigami.ApplicationWindow {
         }
         function onInspectReady() {
             inspectSheet.open()
+        }
+        function onComposeOperationStarted() {
+            composeOutputSheet.open()
         }
     }
 
@@ -126,6 +134,7 @@ Kirigami.ApplicationWindow {
                 topMargin: Kirigami.Units.smallSpacing
                 model: [
                     { title: i18n("Containers"), icon: "view-list-details", count: dockerClient.runningCount + "/" + dockerClient.totalContainers },
+                    { title: i18n("Compose"), icon: "application-x-compressed-tar", count: String(dockerClient.composeProjectCount) },
                     { title: i18n("Images"), icon: "package-x-generic", count: String(dockerClient.imageCount) },
                     { title: i18n("Volumes"), icon: "drive-harddisk", count: String(dockerClient.volumeCount) },
                     { title: i18n("Networks"), icon: "network-workgroup", count: String(dockerClient.networkCount) },
@@ -206,6 +215,10 @@ Kirigami.ApplicationWindow {
         ContainersPage {}
     }
     Component {
+        id: composePageComponent
+        ComposePage {}
+    }
+    Component {
         id: imagesPageComponent
         ImagesPage {}
     }
@@ -224,6 +237,10 @@ Kirigami.ApplicationWindow {
 
     LogsSheet {
         id: logsSheet
+    }
+
+    ComposeOutputSheet {
+        id: composeOutputSheet
     }
 
     InspectSheet {

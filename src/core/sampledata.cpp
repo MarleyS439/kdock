@@ -205,6 +205,30 @@ QByteArray networks()
     return out;
 }
 
+QByteArray composeLs()
+{
+    // `docker compose ls --format json` prints a JSON array.
+    QJsonArray array{
+        QJsonObject{
+            {QStringLiteral("Name"), QStringLiteral("webshop")},
+            {QStringLiteral("Status"), QStringLiteral("running(4)")},
+            {QStringLiteral("ConfigFiles"), QStringLiteral("/home/user/webshop/docker-compose.yml")},
+        },
+    };
+    return QJsonDocument(array).toJson(QJsonDocument::Compact) + '\n';
+}
+
+QByteArray composeConfig()
+{
+    // Minimal merged config: the app only reads the top-level "name".
+    const QJsonObject obj{
+        {QStringLiteral("name"), QStringLiteral("sample-stack")},
+        {QStringLiteral("services"),
+         QJsonObject{{QStringLiteral("web"), QJsonObject{{QStringLiteral("image"), QStringLiteral("nginx:alpine")}}}}},
+    };
+    return QJsonDocument(obj).toJson(QJsonDocument::Indented);
+}
+
 QByteArray systemDf()
 {
     const auto row = [](const char *type, int total, int active, const char *size, const char *reclaimable) {
@@ -296,6 +320,16 @@ Reply respond(const QStringList &args)
     }
     if (cmd == QLatin1String("system") && sub == QLatin1String("df")) {
         return {0, systemDf(), {}};
+    }
+    if (cmd == QLatin1String("compose")) {
+        if (args.contains(QLatin1String("ls"))) {
+            return {0, composeLs(), {}};
+        }
+        if (args.contains(QLatin1String("config"))) {
+            return {0, composeConfig(), {}};
+        }
+        // up, down, pull, stop, start, restart... "succeed" without changing anything.
+        return {0, {}, {}};
     }
     if (cmd == QLatin1String("inspect")) {
         const QByteArray out = inspect(args.value(1));

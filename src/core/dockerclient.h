@@ -2,6 +2,7 @@
 #pragma once
 
 #include <QObject>
+#include <QPair>
 #include <QPointer>
 #include <QProcess>
 #include <QTimer>
@@ -9,7 +10,9 @@
 
 #include <functional>
 
+#include "composemodel.h"
 #include "containermodel.h"
+#include "dockerparser.h"
 #include "imagemodel.h"
 #include "resourcemodel.h"
 
@@ -44,10 +47,16 @@ class DockerClient : public QObject
     Q_PROPERTY(QString inspectText READ inspectText NOTIFY inspectChanged)
     Q_PROPERTY(QString inspectTitle READ inspectTitle NOTIFY inspectChanged)
 
+    Q_PROPERTY(QString composeOutput READ composeOutput NOTIFY composeChanged)
+    Q_PROPERTY(QString composeTitle READ composeTitle NOTIFY composeChanged)
+    Q_PROPERTY(bool composeRunning READ composeRunning NOTIFY composeChanged)
+    Q_PROPERTY(int composeProjectCount READ composeProjectCount NOTIFY countsChanged)
+
     Q_PROPERTY(ContainerModel *containers READ containers CONSTANT)
     Q_PROPERTY(ImageModel *images READ images CONSTANT)
     Q_PROPERTY(ResourceModel *volumes READ volumes CONSTANT)
     Q_PROPERTY(ResourceModel *networks READ networks CONSTANT)
+    Q_PROPERTY(ComposeModel *compose READ compose CONSTANT)
 
 public:
     // With sampleData, no docker command is run: the built-in sample host
@@ -85,10 +94,16 @@ public:
     QString inspectText() const { return m_inspectText; }
     QString inspectTitle() const { return m_inspectTitle; }
 
+    QString composeOutput() const { return m_composeOutput; }
+    QString composeTitle() const { return m_composeTitle; }
+    bool composeRunning() const { return m_composeProcess != nullptr; }
+    int composeProjectCount() const { return m_compose->count(); }
+
     ContainerModel *containers() const { return m_containers; }
     ImageModel *images() const { return m_images; }
     ResourceModel *volumes() const { return m_volumes; }
     ResourceModel *networks() const { return m_networks; }
+    ComposeModel *compose() const { return m_compose; }
 
     Q_INVOKABLE void refreshAll();
     Q_INVOKABLE void refreshStats();
@@ -128,6 +143,19 @@ public:
     Q_INVOKABLE void pruneSystem();
     Q_INVOKABLE void openUrl(const QString &url);
 
+    // Docker Compose. configFiles is one path, or several comma-separated.
+    Q_INVOKABLE void addComposeFile(const QString &path);
+    Q_INVOKABLE void removeSavedComposeFile(const QString &name);
+    Q_INVOKABLE void composeUp(const QString &name, const QString &configFiles);
+    Q_INVOKABLE void composeStop(const QString &name, const QString &configFiles);
+    Q_INVOKABLE void composeStart(const QString &name, const QString &configFiles);
+    Q_INVOKABLE void composeRestart(const QString &name, const QString &configFiles);
+    Q_INVOKABLE void composeDown(const QString &name, const QString &configFiles, bool removeVolumes);
+    Q_INVOKABLE void composePull(const QString &name, const QString &configFiles);
+    Q_INVOKABLE void openComposeLogs(const QString &name, const QString &configFiles);
+    Q_INVOKABLE void inspectComposeConfig(const QString &name, const QString &configFiles);
+    Q_INVOKABLE void clearComposeOutput();
+
 Q_SIGNALS:
     void stateChanged();
     void busyChanged();
@@ -137,6 +165,8 @@ Q_SIGNALS:
     void pullChanged();
     void inspectChanged();
     void inspectReady();
+    void composeChanged();
+    void composeOperationStarted();
     void toastRequested(const QString &message, const QString &type);
 
 private:
@@ -149,11 +179,26 @@ private:
     void fetchVolumes();
     void fetchNetworks();
     void fetchSystemDf();
+    void fetchComposeProjects();
+
+    // Compose helpers.
+    void rebuildComposeModel(const QVector<DockerParser::ComposeProjectInfo> &lsProjects);
+    void loadSavedComposeFiles();
+    void saveSavedComposeFiles();
+    QStringList composeBaseArgs(const QString &name, const QString &configFiles) const;
+    void runComposeStream(const QString &name,
+                          const QString &configFiles,
+                          const QStringList &sub,
+                          const QString &title,
+                          const QString &successMessage,
+                          const QString &failureMessage);
+    void startLogsProcess(const QStringList &dockerArgs, const QString &name, const QString &sampleText);
 
     ContainerModel *m_containers;
     ImageModel *m_images;
     ResourceModel *m_volumes;
     ResourceModel *m_networks;
+    ComposeModel *m_compose;
     QTimer *m_refreshTimer;
     bool m_sampleData = false;
     bool m_showSampleNotice = true;
@@ -180,4 +225,10 @@ private:
 
     QString m_inspectText;
     QString m_inspectTitle;
+
+    // name -> primary compose file path, added by the user and persisted.
+    QVector<QPair<QString, QString>> m_savedCompose;
+    QPointer<QProcess> m_composeProcess;
+    QString m_composeOutput;
+    QString m_composeTitle;
 };

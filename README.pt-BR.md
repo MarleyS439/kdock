@@ -45,13 +45,20 @@ Todas as capturas usam os dados de exemplo embutidos (veja [Dados de exemplo](#d
    * **Abrir no navegador** a primeira porta web publicada na máquina local (`http://localhost:<porta>`).
    * **Inspecionar**: o JSON completo do `docker inspect`, com botão de copiar.
    * Pesquisa por nome, imagem, projeto do Compose ou ID, e filtro Todos / Em execução / Parados.
-2. **Executar um contêiner** a partir de qualquer imagem: nome, portas, variáveis de ambiente, volumes, política de reinício e remoção automática (`--rm`).
-3. **Imagens**: imagens locais com tag, tamanho e idade; **baixar** com progresso; executar, inspecionar e remover.
-4. **Volumes**: driver e ponto de montagem; inspecionar, remover (com aviso de que os dados serão perdidos) e limpar os volumes não utilizados.
-5. **Redes**: driver e escopo; as redes padrão `bridge`, `host` e `none` são identificadas e não podem ser removidas; inspecionar, remover e limpar as redes não utilizadas.
-6. **Sistema**: versão do Engine, sistema operacional, driver de armazenamento, pasta raiz do Docker, totais de contêineres, **uso de disco** (`docker system df`) e **Limpar sistema** (contêineres parados, redes não utilizadas, imagens sem tag e cache de build; os volumes são mantidos).
-7. **Quando o Docker não está disponível**, o KDock explica o motivo (não instalado, sem permissão no socket, daemon parado) e oferece **Iniciar o serviço do Docker**, que executa `systemctl start docker` pelo polkit.
-8. **Integração com o Plasma**: visual Breeze, ícone na bandeja do sistema com o número de contêineres em execução (clique para mostrar ou ocultar a janela; menu com Atualizar e Sair), instância única e atualização automática a cada 5 segundos.
+2. **Compose**
+   * Os **stacks em execução são descobertos automaticamente** (`docker compose ls`) e agrupados com a contagem de serviços em execução/total.
+   * **Adicione um `docker-compose.yml`** do disco para registrar um stack; o KDock valida o arquivo e o lembra entre sessões, para você iniciar um stack que esteja parado.
+   * **Subir** (`up -d`), **Parar**, **Iniciar**, **Reiniciar** e **Down** (com uma opção de *remover volumes* que avisa que apaga dados), cada ação confirmada quando é destrutiva.
+   * **Baixar as imagens** do stack inteiro (`docker compose pull`), com saída ao vivo.
+   * **Logs agregados ao vivo** de todos os serviços e **Inspecionar** a configuração mesclada (`docker compose config`).
+   * **Remover da lista** um stack salvo sem tocar nos contêineres.
+3. **Executar um contêiner** a partir de qualquer imagem: nome, portas, variáveis de ambiente, volumes, política de reinício e remoção automática (`--rm`).
+4. **Imagens**: imagens locais com tag, tamanho e idade; **baixar** com progresso; executar, inspecionar e remover.
+5. **Volumes**: driver e ponto de montagem; inspecionar, remover (com aviso de que os dados serão perdidos) e limpar os volumes não utilizados.
+6. **Redes**: driver e escopo; as redes padrão `bridge`, `host` e `none` são identificadas e não podem ser removidas; inspecionar, remover e limpar as redes não utilizadas.
+7. **Sistema**: versão do Engine, sistema operacional, driver de armazenamento, pasta raiz do Docker, totais de contêineres, **uso de disco** (`docker system df`) e **Limpar sistema** (contêineres parados, redes não utilizadas, imagens sem tag e cache de build; os volumes são mantidos).
+8. **Quando o Docker não está disponível**, o KDock explica o motivo (não instalado, sem permissão no socket, daemon parado) e oferece **Iniciar o serviço do Docker**, que executa `systemctl start docker` pelo polkit.
+9. **Integração com o Plasma**: visual Breeze, ícone na bandeja do sistema com o número de contêineres em execução (clique para mostrar ou ocultar a janela; menu com Atualizar e Sair), instância única e atualização automática a cada 5 segundos.
 
 ## Instalar
 

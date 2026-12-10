@@ -47,8 +47,8 @@ private Q_SLOTS:
         QVERIFY(window);
         window->resize(1152, 720);
 
-        const QStringList sections = {QStringLiteral("containers"), QStringLiteral("images"), QStringLiteral("volumes"), QStringLiteral("networks"),
-                                      QStringLiteral("system")};
+        const QStringList sections = {QStringLiteral("containers"), QStringLiteral("compose"), QStringLiteral("images"),
+                                      QStringLiteral("volumes"), QStringLiteral("networks"), QStringLiteral("system")};
         for (int i = 0; i < sections.size(); ++i) {
             QVERIFY(QMetaObject::invokeMethod(window, "openSection", Q_ARG(QVariant, sections[i])));
             QTest::qWait(150);
@@ -63,6 +63,14 @@ private Q_SLOTS:
                                           Q_ARG(QVariant, SampleData::logsTargetName())));
         QTest::qWait(300);
         QVERIFY(client.logsContainerName() == SampleData::logsTargetName());
+
+        // The sample host reports one Compose project (webshop).
+        QTRY_COMPARE(client.composeProjectCount(), 1);
+        QVERIFY(QMetaObject::invokeMethod(window,
+                                          "openComposeLogsFor",
+                                          Q_ARG(QVariant, QStringLiteral("webshop")),
+                                          Q_ARG(QVariant, QStringLiteral("/home/user/webshop/docker-compose.yml"))));
+        QTest::qWait(200);
 
         QVERIFY2(warnings.isEmpty(), qPrintable(warnings.join(QLatin1Char('\n'))));
     }

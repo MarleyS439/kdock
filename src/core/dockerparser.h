@@ -33,6 +33,19 @@ struct RunOptions {
     bool autoRemove = false;
 };
 
+// One project reported by `docker compose ls --all --format json`.
+struct ComposeProjectInfo {
+    QString name;
+    QString status; // raw, e.g. "running(4)" or "running(2), exited(1)"
+    QString configFiles; // absolute path(s); comma-separated when several
+};
+
+// Running and total service counts parsed from a compose ls status string.
+struct ComposeCounts {
+    int running = 0;
+    int total = 0;
+};
+
 EngineInfo parseInfo(const QByteArray &json);
 QVector<ContainerItem> parseContainers(const QByteArray &jsonLines);
 QVector<ContainerStats> parseStats(const QByteArray &jsonLines);
@@ -40,6 +53,11 @@ QVector<ImageItem> parseImages(const QByteArray &jsonLines);
 QVector<ResourceItem> parseVolumes(const QByteArray &jsonLines);
 QVector<ResourceItem> parseNetworks(const QByteArray &jsonLines);
 QVariantList parseSystemDf(const QByteArray &jsonLines);
+
+// `docker compose ls --format json` prints a JSON array (not one object per line).
+QVector<ComposeProjectInfo> parseComposeProjects(const QByteArray &json);
+// "running(2), exited(1)" -> {running: 2, total: 3}.
+ComposeCounts parseComposeStatusCounts(const QString &status);
 
 // First host port published on all/loopback interfaces ("0.0.0.0:8080->80/tcp" -> 8080), or 0.
 int extractFirstHttpPort(const QString &portsText);
