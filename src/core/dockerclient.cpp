@@ -33,7 +33,11 @@ DockerClient::DockerClient(bool sampleData, QObject *parent)
     , m_refreshTimer(new QTimer(this))
     , m_sampleData(sampleData)
 {
-    loadSavedComposeFiles();
+    // Sample/mock mode is self-contained: never read the user's real saved
+    // Compose projects, so `--mock` and the tests are deterministic.
+    if (!m_sampleData) {
+        loadSavedComposeFiles();
+    }
 
     m_refreshTimer->setInterval(5000);
     connect(m_refreshTimer, &QTimer::timeout, this, &DockerClient::refreshAll);
@@ -411,13 +415,21 @@ void DockerClient::startLogsProcess(const QStringList &dockerArgs, const QString
 
 void DockerClient::stopLogs()
 {
-    if (m_logsProcess) {
-        m_logsProcess->kill();
-        m_logsProcess->waitForFinished(500);
-        m_logsProcess->deleteLater();
-        m_logsProcess = nullptr;
-        Q_EMIT logsChanged();
+    QProcess *proc = m_logsProcess;
+    if (!proc) {
+        return;
     }
+    // Take ownership of the teardown before killing: waitForFinished() can
+    // deliver `finished` synchronously, and the process's own finished-slot
+    // would then null m_logsProcess and call deleteLater() itself — so the
+    // old code's trailing m_logsProcess->deleteLater() dereferenced a null
+    // pointer and crashed. Clear and disconnect first, then delete once.
+    m_logsProcess = nullptr;
+    disconnect(proc, nullptr, this, nullptr);
+    proc->kill();
+    proc->waitForFinished(500);
+    proc->deleteLater();
+    Q_EMIT logsChanged();
 }
 
 void DockerClient::clearLogs()
@@ -614,6 +626,9 @@ void DockerClient::loadSavedComposeFiles()
 
 void DockerClient::saveSavedComposeFiles()
 {
+    if (m_sampleData) {
+        return; // never persist anything in sample/mock mode
+    }
     QSettings settings(QStringLiteral("kdock"), QStringLiteral("kdock"));
     settings.beginWriteArray(QStringLiteral("composeProjects"));
     for (int i = 0; i < m_savedCompose.size(); ++i) {
@@ -651,7 +666,7 @@ void DockerClient::rebuildComposeModel(const QVector<DockerParser::ComposeProjec
         const auto counts = DockerParser::parseComposeStatusCounts(project.status);
         item.runningCount = counts.running;
         item.totalCount = counts.total;
-        item.fileExists = !item.configPath.isEmpty() && QFileInfo::exists(item.configPath);
+        item.fileExists = m_sampleData || (!item.configPath.isEmpty() && QFileInfo::exists(item.configPath));
         indexByName.insert(item.name, items.size());
         items.append(item);
     }
@@ -676,7 +691,7 @@ void DockerClient::rebuildComposeModel(const QVector<DockerParser::ComposeProjec
         item.configPath = path;
         item.configFiles = path;
         item.isSaved = true;
-        item.fileExists = QFileInfo::exists(path);
+        item.fileExists = m_sampleData || QFileInfo::exists(path);
         indexByName.insert(name, items.size());
         items.append(item);
     }

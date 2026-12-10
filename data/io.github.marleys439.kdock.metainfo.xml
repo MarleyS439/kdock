@@ -47,6 +47,12 @@
     <binary>kdock</binary>
   </provides>
   <releases>
+    <release version="1.1.0" date="2026-12-09">
+      <description>
+        <p>New Compose page: discover running stacks, add a docker-compose.yml, and bring stacks up or down, start, stop, restart, pull images and follow aggregated logs, with confirmation before anything is removed. Also fixes a crash when closing the logs view.</p>
+        <p xml:lang="pt-BR">Nova página Compose: descobre stacks em execução, adiciona um docker-compose.yml e permite subir ou derrubar stacks, iniciar, parar, reiniciar, baixar imagens e acompanhar logs agregados, com confirmação antes de remover. Também corrige um travamento ao fechar a visualização de logs.</p>
+      </description>
+    </release>
     <release version="1.0.1" date="2026-12-05">
       <description>
         <p>The package now includes THIRD-PARTY-NOTICES.md, and the license states the rights the LGPL gives for Qt and KDE Frameworks. The app itself is unchanged.</p>

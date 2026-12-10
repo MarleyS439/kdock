@@ -34,12 +34,6 @@ Kirigami.ScrollablePage {
                 placeholderText: i18n("Filter stacks by name…")
                 onTextChanged: page.searchQuery = text.trim().toLowerCase()
             }
-
-            QQC2.Button {
-                text: i18n("Add Compose File")
-                icon.name: "list-add"
-                onClicked: addFileDialog.open()
-            }
         }
     }
 

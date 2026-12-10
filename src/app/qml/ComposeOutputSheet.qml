@@ -26,6 +26,16 @@ Kirigami.Dialog {
     ]
 
     QQC2.ScrollView {
+        id: scrollView
+        contentWidth: availableWidth
+
+        function scrollToBottom() {
+            const bar = QQC2.ScrollBar.vertical
+            if (bar) {
+                bar.position = Math.max(0, 1.0 - bar.size)
+            }
+        }
+
         QQC2.TextArea {
             id: outputArea
             readOnly: true
@@ -36,7 +46,11 @@ Kirigami.Dialog {
             selectByMouse: true
             background: null
 
-            onTextChanged: if (length > 0) cursorPosition = length
+            // Autoscroll: keep the newest output lines in view as they stream in.
+            onTextChanged: Qt.callLater(scrollView.scrollToBottom)
         }
     }
+
+    // Jump to the bottom whenever the sheet opens on a fresh operation.
+    onOpened: Qt.callLater(scrollView.scrollToBottom)
 }
