@@ -1,6 +1,6 @@
 # Maintainer: MarleyS439 <https://github.com/MarleyS439>
 pkgname=kdock
-pkgver=1.0.1
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="Native KDE Plasma app to manage Docker containers, images, volumes and networks"
 arch=('x86_64' 'aarch64')

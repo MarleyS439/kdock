@@ -415,13 +415,21 @@ void DockerClient::startLogsProcess(const QStringList &dockerArgs, const QString
 
 void DockerClient::stopLogs()
 {
-    if (m_logsProcess) {
-        m_logsProcess->kill();
-        m_logsProcess->waitForFinished(500);
-        m_logsProcess->deleteLater();
-        m_logsProcess = nullptr;
-        Q_EMIT logsChanged();
+    QProcess *proc = m_logsProcess;
+    if (!proc) {
+        return;
     }
+    // Take ownership of the teardown before killing: waitForFinished() can
+    // deliver `finished` synchronously, and the process's own finished-slot
+    // would then null m_logsProcess and call deleteLater() itself — so the
+    // old code's trailing m_logsProcess->deleteLater() dereferenced a null
+    // pointer and crashed. Clear and disconnect first, then delete once.
+    m_logsProcess = nullptr;
+    disconnect(proc, nullptr, this, nullptr);
+    proc->kill();
+    proc->waitForFinished(500);
+    proc->deleteLater();
+    Q_EMIT logsChanged();
 }
 
 void DockerClient::clearLogs()
